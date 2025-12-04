@@ -1,0 +1,463 @@
+{
+  "journey": [
+    {
+      "year": "2014",
+      "title": "The Inception",
+      "subtitle": "Civil Chowk, Solapur",
+      "desc": "Inaugurated our first registered partnership firm, laying the foundation for world-class dental care in the heart of Solapur.",
+      "img": "/assets/uploads/46ca461a-c642-40b7-9a06-a0fb436517e4-.png"
+    },
+    {
+      "year": "2016",
+      "title": "First Expansion",
+      "subtitle": "Sirat Nagar, Hotgi Road",
+      "desc": "Identified the need for specialized care in Hotgi Road and launched our second branch (Rented Facility) to serve more patients.",
+      "img": "/assets/uploads/IMG-20230914-WA0006.jpg"
+    },
+    {
+      "year": "2019",
+      "title": "Growing Stronger",
+      "subtitle": "Technology Meets Care",
+      "desc": "Due to overwhelming patient trust, we expanded the Sirat Nagar facility to include more operatories and advanced tech.",
+      "img": "/assets/uploads/IMG-20230914-WA0013.jpg"
+    },
+    {
+      "year": "2022",
+      "title": "New Horizons",
+      "subtitle": "Vishal Nagar, Jule Solapur",
+      "desc": "Headed for our third branch near Vijapur Road, ensuring our expert team is accessible across the entire city.",
+      "img": "/assets/uploads/20220627203302_img_1051.jpg"
+    },
+    {
+      "year": "2023",
+      "title": "The Permanent Home",
+      "subtitle": "Antrolikar Nagar-2",
+      "desc": "A major milestone: We relocated the Sirat Nagar branch to our own fully-owned, custom-built premises just opposite the old location.",
+      "img": "/assets/uploads/IMG-20230912-WA0002.jpg"
+    }
+  ],
+  "cases": [
+    {
+      "slug": "smile-makeover",
+      "title": "Complex Smile Makeover",
+      "text": "Full mouth rehabilitation using zirconia crowns.",
+      "image": "/assets/uploads/sg-1.jpg",
+      "imageAlt": "Patient smile before and after makeover",
+      "content": "# Smile Makeover Case\n\nPatient presented with worn down dentition."
+    },
+    {
+      "slug": "implant-case",
+      "title": "Single Tooth Implant",
+      "text": "Replacing a fractured front tooth with an implant.",
+      "image": "/assets/uploads/apl.jpg",
+      "imageAlt": "X-ray showing dental implant",
+      "content": "# Immediate Implant\n\nThe tooth was extracted and an implant placed."
+    }
+  ],
+  "aboutGallery": [
+    {
+      "title": "Whitening Technology",
+      "image": "/assets/uploads/20220627203302_img_1051.jpg"
+    },
+    {
+      "title": "Digital Impressions",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-13.29.10.jpeg"
+    },
+    {
+      "title": "vbn",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-14.02.07.jpeg"
+    },
+    {
+      "title": "jlj",
+      "image": "/assets/uploads/IMG-20230914-WA0036.jpg"
+    },
+    {
+      "title": "fybhj",
+      "image": "/assets/uploads/IMG-20230914-WA0032.jpg"
+    }
+  ],
+  "termsAndConditions": {
+    "title": "Terms & Conditions",
+    "lastUpdated": "March 15, 2025",
+    "content": "By accessing and using the Deshpande Dental Care & Implant Centre website, you agree to the following Terms and Conditions. If you do not agree with any part of these terms, please discontinue use of this website.\n\n## 1. Website Purpose\n\nThis website is intended solely to provide general information about our dental services, clinic location, and contact details. It does not provide professional medical advice and should not replace consultation with a qualified dentist.\n\n## 2. No Medical Guarantee\n\nThe information shared on this website, including details about treatments and procedures, is for educational and informational purposes only. Individual treatment outcomes may vary based on clinical conditions.\n\n## 3. Appointment & Consultation\n\nAppointments can be scheduled only through phone calls or in-person visits. Using this website does not create any doctor–patient relationship.\n\n## 4. Intellectual Property\n\nAll content on this website, including text, images, logos, and designs, is the property of Deshpande Dental Care & Implant Centre and may not be copied, reproduced, or distributed without prior permission.\n\n## 5. External Links\n\nOur website may provide links to external websites for general reference. We are not responsible for the content, accuracy, or security of those external sites.\n\n## 6. Limitation of Liability\n\nDeshpande Dental Care & Implant Centre shall not be liable for any direct or indirect damages arising from the use of this website or reliance on the information provided here.\n\n## 7. Changes to Terms\n\nWe may update these Terms & Conditions periodically. Continued use of the website after any changes indicates acceptance of the updated terms.\n\n## 8. Jurisdiction\n\nThese Terms & Conditions are governed by the laws of India. Any legal disputes shall fall under the jurisdiction of courts in Solapur, Maharashtra.\n\n## 9. Contact Information\n\nFor any questions regarding these Terms & Conditions, please contact:\n\n**Deshpande Dental Care & Implant Centre**  \nPhone: +91 89997 30030  \nAddress: Shop No. 4, Green Avenue, Near Civil Lines, Solapur - 413001, Maharashtra, India"
+  },
+  "machines": [
+    {
+      "slug": "philips-zoom",
+      "title": "Philips Zoom White",
+      "excerpt": "Advanced LED technology for rapid, safe, and effective teeth whitening in a single visit.",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-13.41.18.jpeg",
+      "imageAlt": "Philips Zoom White LED lamp",
+      "content": "# Philips Zoom White\n\nAchieve up to 8 shades whiter in just 45 minutes."
+    },
+    {
+      "slug": "intraoral-scanner",
+      "title": "Intraoral Scanner",
+      "excerpt": "Digital impression system ensuring comfort and high-precision models without messy gooey materials.",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-14.02.07.jpeg",
+      "imageAlt": "Dentist using intraoral scanner",
+      "content": "# Digital Impressions\n\nNo more gagging on impression material."
+    },
+    {
+      "slug": "cbct-scanner",
+      "title": "CBCT Scanner",
+      "excerpt": "State-of-the-art 3D imaging for precise diagnosis and implant planning with minimal radiation exposure.",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-13.29.10.jpeg",
+      "imageAlt": "CBCT Dental X-ray Machine",
+      "content": "# CBCT Technology\n\nCone Beam Computed Tomography (CBCT) provides 3D images of your jaw."
+    },
+    {
+      "slug": "digital-shade",
+      "title": "Digital Shade Selection",
+      "excerpt": "Advanced spectrophotometric shade matching for precise, consistent, and natural-looking restorations.",
+      "image": "/assets/uploads/whatsapp-image-2025-11-08-at-13.42.31.jpeg",
+      "imageAlt": "Digital shade matching device",
+      "content": "# Perfect Color Match\n\nWe use digital tools to match the color of your restoration exactly."
+    }
+  ],
+  "branches": [
+    {
+      "slug": "civil-chowk",
+      "title": "Civil Chowk Branch",
+      "address": "Shop No 4, Green Avenue, Near Civil Lines, Solapur",
+      "excerpt": "Our flagship clinic offering comprehensive dental care.",
+      "image": "/assets/uploads/dsc_0131.jpg",
+      "imageAlt": "Civil Chowk Clinic Entrance",
+      "content": "# Civil Chowk Branch\n\nLocated in the heart of Solapur...",
+      "gallery": [
+        {
+          "type": "image",
+          "src": "https://placehold.co/600x400/orange/white?text=Reception"
+        },
+        {
+          "type": "image",
+          "src": "https://placehold.co/600x400/green/white?text=Operatory"
+        }
+      ]
+    },
+    {
+      "slug": "antrolikar-nagar",
+      "title": "Antrolikar Nagar Branch",
+      "address": "Sirat Nagar, Hotgi Road, Solapur",
+      "excerpt": "Conveniently located for residents of Hotgi Road.",
+      "image": "/assets/uploads/img-20230914-wa0012.jpg",
+      "imageAlt": "Hotgi Road Clinic Waiting Area",
+      "content": "# \n**Antrolikar Nagar branch**\n\nOur specialized implant center...",
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/assets/uploads/img-20230912-wa0002.jpg"
+        }
+      ]
+    },
+    {
+      "slug": "jule-solapur",
+      "title": "Jule Solapur Branch",
+      "address": "Vishal Nagar, Jule Solapur",
+      "excerpt": "Bringing world-class dentistry to Jule Solapur.",
+      "image": "/assets/uploads/img-20220629-wa0003.jpg",
+      "imageAlt": "Jule Solapur Dental Operatory",
+      "content": "# Jule Solapur Branch\n\nFocusing on pediatric dentistry...",
+      "gallery": []
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "future-digital-dentistry",
+      "title": "The Future of Digital Dentistry",
+      "excerpt": "How intraoral scanners are revolutionizing patient comfort.",
+      "category": "Technology",
+      "date": "Oct 12, 2023",
+      "image": "/assets/uploads/img-20220629-wa0003.jpg",
+      "imageAlt": "Digital dental scanner in use",
+      "content": "# Digital Dentistry Revolution\n\nGone are the days of uncomfortable trays and guesswork."
+    },
+    {
+      "slug": "secrets-brighter-smile",
+      "title": "Secrets for a Brighter Smile",
+      "excerpt": "Professional tips on diet and lifestyle for white teeth.",
+      "category": "Oral Health",
+      "date": "Sep 28, 2023",
+      "image": "/assets/uploads/img-20251123-wa0014.jpg",
+      "imageAlt": "Woman with bright white smile",
+      "content": "# How to Keep Your Smile Bright\n\nWhile professional whitening is great, maintenance is key."
+    }
+  ],
+  "gallery": [
+    {
+      "type": "image",
+      "src": "/assets/uploads/IMG-20230914-WA0012.jpg",
+      "alt": "Chart 1"
+    },
+    {
+      "type": "image",
+      "src": "/assets/uploads/20220627203302_img_1051.jpg",
+      "alt": "Growth Chart"
+    },
+    {
+      "type": "image",
+      "src": "/assets/uploads/IMG-20230912-WA0002.jpg",
+      "alt": "Our Team"
+    },
+    {
+      "type": "image",
+      "src": "/assets/uploads/whatsapp-image-2025-11-08-at-13.29.10.jpeg",
+      "alt": "Office Interior"
+    }
+  ],
+  "doctors": [
+    {
+      "qualifications": "BDS, MDS",
+      "bio": "\nDr. Varun Deshpande is presented as an accomplished dental specialist with qualifications in **BDS** and **MDS**, focusing on **implantology** and **prosthodontics**. Since starting his practice in **2014**, he has developed a reputation for helping patients restore both confidence and comfort through **advanced restorative care**. His work centers on dental implants, full-mouth rehabilitation, veneers, and smile designing, indicating a blend of functional dentistry and aesthetic attention. The profile suggests a clinician who values precision and tailored treatment, taking the time to redesign smiles in a way that suits the natural look and overall well-being of each individual. His continuing dedication over the years reflects a commitment to growth in his field and to delivering reliable, thoughtful patient experiences.",
+      "education": [
+        {
+          "degree": "BDS",
+          "school": "Manipal College of Dental Sciences"
+        },
+        {
+          "degree": "MDS",
+          "school": "Gold Medalist (Prosthodontics)"
+        }
+      ],
+      "name": "Dr. Varun Deshpande",
+      "imageAlt": "Portrait of Dr. Varun Deshpande",
+      "expertise": [
+        {
+          "title": "Dental Implants",
+          "desc": "Permanent, natural-looking solution for missing teeth."
+        },
+        {
+          "title": "Full Mouth Rehab",
+          "desc": "Comprehensive restoration of function and aesthetics."
+        },
+        {
+          "title": "Veneers",
+          "desc": "Thin, custom-made shells to improve smile appearance."
+        },
+        {
+          "title": "Smile Designing",
+          "desc": "Digital planning for your perfect, confident smile."
+        }
+      ],
+      "id": "dr-varun",
+      "image": "/assets/team/dr-varun-deshpande.jpeg",
+      "specialties": "Implantologist & Prosthodontist"
+    },
+    {
+      "qualifications": "BDS, MDS",
+      "bio": "Dr. Rucha Deshpande is described as a qualified dental professional holding **BDS** and **MDS** degrees, with a specialization in **conservative dentistry** and **endodontics**. Since beginning her clinical practice in **2015**, she has focused on preserving natural teeth through advanced restorative solutions and precise root-canal therapy. Her expertise highlights a strong commitment to maintaining oral health while also enhancing dental aesthetics. She works carefully to save teeth that might otherwise be lost, restoring their function and appearance with techniques that are both scientifically grounded and individually tailored. Alongside her clinical precision, she incorporates smile-enhancing treatments such as teeth whitening and aesthetic restorations, supporting patients in achieving healthier and visually refined smiles. Her work reflects a dedication to patient-centered care grounded in both technical skill and a clear understanding of long-term dental well-being.",
+      "education": [
+        {
+          "degree": "BDS",
+          "school": "Manipal College of Dental Sciences"
+        },
+        {
+          "degree": "MDS",
+          "school": "Gold Medalist (Endodontics)"
+        }
+      ],
+      "name": "Dr. Rucha Deshpande",
+      "imageAlt": "Portrait of Dr. Rucha Deshpande",
+      "expertise": [
+        {
+          "title": "Root Canals",
+          "desc": "Painless single-sitting root canal treatments."
+        },
+        {
+          "title": "Tooth Preservation",
+          "desc": "Minimally invasive procedures to save natural teeth."
+        },
+        {
+          "title": "Aesthetic Restoration",
+          "desc": "Invisible fillings that match your natural tooth color."
+        },
+        {
+          "title": "Teeth Whitening",
+          "desc": "Advanced laser whitening for a brighter smile."
+        }
+      ],
+      "id": "dr-rucha",
+      "image": "/assets/team/dr-rucha-deshpande.jpeg",
+      "specialties": "Conservative Dentist & Endodontist"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": 1,
+      "name": "Sarah Jenkins",
+      "treatment": "Teeth Whitening & Cleaning",
+      "rating": 5,
+      "text": "I was always terrified of the dentist, but the team here completely changed my perspective. The whitening procedure was painless, and I can't stop smiling at my reflection!",
+      "image": "S"
+    },
+    {
+      "id": 2,
+      "name": "Michael Chen",
+      "treatment": "Invisalign",
+      "rating": 5,
+      "text": "Professional, clean, and incredibly high-tech. Watching my smile transform over the last 6 months has been magic. Highly recommend Dr. Smith for anyone considering braces.",
+      "image": "M"
+    },
+    {
+      "id": 3,
+      "name": "Elena Rodriguez",
+      "treatment": "Dental Implants",
+      "rating": 5,
+      "text": "I can finally eat my favorite foods again! The implant procedure was explained thoroughly, and the recovery was faster than I expected. A truly life-changing experience.",
+      "image": "E"
+    },
+    {
+      "id": 4,
+      "name": "James Wilson",
+      "treatment": "Emergency Root Canal",
+      "rating": 5,
+      "text": "They squeezed me in on a Saturday morning when I was in severe pain. The relief was immediate. I'm so specific about my teeth, and they handled everything with such care.",
+      "image": "J"
+    }
+  ],
+  "clinicInfo": {
+    "title": "Deshpande Dental Care & Implant Centre",
+    "description": "Deshpande Dental Care is Solapur's premier multi-specialty dental clinic.",
+    "content": "One of Solapur’s most **reputed** and **advanced** dental establishments, known for it’s excellence in **prosthetic** and **endodontic** dental treatments. With **three** modern branches across the city, the clinic offers a complete range of dental services — combining advanced technology, clinical expertise, and personalized patient care.\n\nFounded and led by **Dr. Varun Deshpande** and **Dr. Rucha Deshpande**, the clinic focuses on providing precise, comfortable, and ethical dental treatments in a safe and **hygienic environment**. Every treatment is tailored to meet the unique needs of each patient, ensuring both functional and aesthetic perfection."
+  },
+  "siteMetadata": {
+    "title": "Deshpande Dental Care & Implant Centre | Solapur",
+    "description": "One of the best dental clinics in Solapur offering advanced dental care, implants, root canals, and expert dentists.",
+    "keywords": "Dentist Solapur, Dental Clinic, Root Canal, Implants, Smile Design",
+    "siteUrl": "https://www.deshpandedental.com",
+    "ogImage": "/assets/og-image.jpg"
+  },
+  "privacyPolicy": {
+    "title": "Privacy Policy",
+    "lastUpdated": "March 15, 2025",
+    "content": "At Deshpande Dental Care & Implant Centre, we are committed to protecting the privacy and security of our patients' personal and health information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our clinic or use our website.\n\n## 1. Information We Collect\n\nWe may collect the following types of information:\n\n* **Personal Information:** Name, date of birth, gender, contact details such as phone number, and residential address.\n* **Health Information:** Dental and medical history, X-rays, treatment records, prescriptions, and any sensitive personal data or information (SPDI) required for providing healthcare.\n* **Payment Information:** Billing details, UPI/transaction information, and insurance-related documents.\n\nOur website is static and **does not use cookies** or collect browsing data.\n\n## 2. How We Use Your Information\n\nYour information may be used for:\n\n* Providing dental care and treatment services\n* Scheduling appointments and sending confirmations\n* Processing payments and insurance claims\n* Communicating regarding your treatment or inquiries\n* Legal and regulatory compliance as required in India\n\n## 3. Disclosure of Information\n\nWe do not sell or rent your personal information. Information may be shared only in the following cases:\n\n* **Healthcare Referrals:** With authorized specialists involved in your care, with your consent\n* **Insurance Providers:** For claim processing\n* **Legal Requirements:** When mandated by law, court order, or regulatory authorities\n\n## 4. Data Security\n\nWe follow reasonable security measures as per the Information Technology Act, 2000 and SPDI Rules, 2011 to protect your information from unauthorized access, alteration, or disclosure.\n\n## 5. Your Rights\n\nYou have the right to:\n\n* Request access to your personal and health information\n* Request corrections if any information is inaccurate\n* Withdraw consent for data usage where applicable\n\nRequests will be processed within a reasonable timeframe.\n\n## 6. Grievance Officer\n\nFor any concerns or requests regarding personal data, you may contact:\n\n**Name:** Dr. Varun Deshpande**  \n**Phone:** +91 95525 27811  \n**Address:** Shop No. 4, Green Avenue, Near Civil Lines, Solapur - 413001, Maharashtra, India\n\n## 7. Jurisdiction\n\nThis Privacy Policy is governed by the laws of India. Any dispute will be subject to the jurisdiction of courts in Solapur, Maharashtra.\n\n## 8. Contact Us\n\nFor general inquiries, please contact:\n\n**Deshpande Dental Care & Implant Centre**  \nPhone: +91 89997 30030"
+  },
+  "hero": {
+    "badge": "Trusted in Solapur",
+    "title": "One of the Best Dental Clinics in Solapur",
+    "description": "Experience world-class care at Solapur's most reputed and advanced dental centre. We combine cutting-edge technology with personalized attention to give you the smile you deserve.",
+    "points": [
+      "In-House CBCT Machine",
+      "Advanced Technologies",
+      "MDS Expert Dentists",
+      "3 Branches in Solapur",
+      "10+ Years Experience",
+      "Well-Reputed Clinic"
+    ]
+  },
+  "heroSlider": [
+    {
+      "id": 1,
+      "title": "Comfort-first Family Dentistry",
+      "subtitle": "Friendly care, comfortable rooms and transparent treatment plans.",
+      "image": "/assets/slider/1.jpg",
+      "imageAlt": "Happy family at dental clinic reception",
+      "mobileImage": "/assets/uploads/untitled-design-7-.jpg",
+      "ctaPrimary": {
+        "label": "Meet The Team",
+        "href": "/about-us#about-doctors"
+      },
+      "ctaSecondary": {
+        "label": "Patient Reviews",
+        "href": "/#testimonial-slider"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Advanced Implant & CBCT Facilities",
+      "subtitle": "In-house CBCT, digital implant planning, and MDS specialists.",
+      "image": "/assets/uploads/untitled-design-2-.jpg",
+      "imageAlt": "Advanced dental CBCT machine in operation",
+      "mobileImage": "/assets/uploads/untitled-design-6-.jpg",
+      "ctaPrimary": {
+        "label": "Our Services",
+        "href": "/services"
+      },
+      "ctaSecondary": {
+        "label": "Contact",
+        "href": "https://wa.me/8999730030"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Best Dental Clinic in Solapur",
+      "subtitle": "Experience world-class care at Solapur's most reputed dental centre.",
+      "image": "/assets/uploads/untitled-design-1-.jpg",
+      "imageAlt": "Modern dental operatory room",
+      "mobileImage": "/assets/uploads/untitled-design-5-.jpg",
+      "ctaPrimary": {
+        "label": "Book Appointment",
+        "href": "https://wa.me/8999730030"
+      },
+      "ctaSecondary": {
+        "label": "About Us",
+        "href": "/about-us"
+      }
+    }
+  ],
+  "journals": [
+    "/assets/uploads/ca0a0bac-8c82-4338-8945-3d1376b7c5d6-.png",
+    "/assets/uploads/52df196c-dd77-4fc7-a7c3-1e611221467d-.png",
+    "/assets/uploads/685cf94b-3a27-4d62-adb2-4e152ddb2071-.png",
+    "/assets/uploads/272de05a-5b4c-48aa-afc4-91350635a582-.png",
+    "/assets/uploads/eb43a2e5-9ad3-490f-88ff-cb6db814bab0-.png",
+    "/assets/uploads/bb23d10f-b92c-4951-ac34-a77761bca2a5-.png"
+  ],
+  "services": [
+    {
+      "slug": "dental-implants",
+      "title": "Dental Implants",
+      "excerpt": "Permanent replacement for missing teeth using biocompatible titanium implants.",
+      "image": "/assets/uploads/ay-6.jpg",
+      "imageAlt": "Dental implant structure diagram",
+      "seo": {
+        "title": "Dental Implants in Solapur | Permanent Teeth Replacement",
+        "description": "Best dental implants in Solapur. Permanent solution for missing teeth using titanium implants. Book your consultation today."
+      },
+      "content": "# Dental Implants\n\nDental implants are the **gold standard** for replacing missing teeth. They are titanium posts surgically placed into the jawbone beneath your gum line that allow your dentist to mount replacement teeth or a bridge into that area."
+    },
+    {
+      "slug": "full-mouth-rehabilitation",
+      "title": "Full Mouth Rehabilitation",
+      "excerpt": "Comprehensive restoration of all teeth to improve function and aesthetics.",
+      "image": "/assets/uploads/sg-1.jpg",
+      "imageAlt": "Before and after full mouth rehabilitation",
+      "content": "# Full Mouth Rehabilitation\n\nThis process involves a combination of restorative dental treatments to fix, rebuild, and restore your smile."
+    },
+    {
+      "slug": "aesthetic-restorations",
+      "title": "Smile Designing",
+      "excerpt": "Cosmetic treatments such as veneers, bonding, and smile design.",
+      "image": "/assets/uploads/20250327_134653.jpg",
+      "imageAlt": "Digital smile design process on computer",
+      "content": "# Smile Designing\n\nWe use the latest digital technology to design your perfect smile before we even begin treatment."
+    },
+    {
+      "slug": "crowns-and-bridges",
+      "title": "Crowns & Bridges",
+      "excerpt": "Custom-made crowns and bridges to restore damaged or missing teeth.",
+      "image": "https://inovadental.com/wp-content/uploads/2024/01/crown.webp",
+      "imageAlt": "Porcelain dental crown close up",
+      "content": "# Crowns & Bridges\n\n**Crowns** are used to cover damaged or decayed teeth, restoring their shape and size."
+    },
+    {
+      "slug": "root-canal",
+      "title": "Root Canal Treatment",
+      "excerpt": "Advanced root canal therapy to remove infection and relieve pain.",
+      "image": "https://radiantdentalcare.in/wp-content/uploads/2023/03/endosonic-3.jpeg",
+      "imageAlt": "Endodontic treatment illustration",
+      "content": "# Painless Root Canals\n\nModern root canal treatment is nothing like the myths you hear. It is very similar to a routine filling."
+    },
+    {
+      "title": "Veneers",
+      "slug": "veneers",
+      "excerpt": "Transform your smile instantly with custom-crafted, natural-looking dental veneers for a flawless, confident look.",
+      "image": "/assets/uploads/vn1.png",
+      "imageAlt": "Veneers",
+      "seo": {
+        "title": "Veneers"
+      },
+      "content": "Transform your smile instantly with custom-crafted, natural-looking dental veneers for a flawless, confident look."
+    }
+  ]
+}

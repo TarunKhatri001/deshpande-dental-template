@@ -1,0 +1,300 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "public/assets/uploads"
+public_folder: "/assets/uploads"
+local_backend: true
+
+collections:
+  - name: "data"
+    label: "Website Data"
+    files:
+      - name: "website_data"
+        label: "Website Content"
+        file: "src/data/websiteData.json"
+
+        fields:
+          # 0. SITE METADATA
+          - label: "SEO & Metadata"
+            name: "siteMetadata"
+            widget: "object"
+            fields:
+              - { label: "Page Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Keywords", name: "keywords", widget: "string" }
+              - { label: "Site URL", name: "siteUrl", widget: "string" }
+              - {
+                  label: "Social Share Image",
+                  name: "ogImage",
+                  widget: "image",
+                }
+
+          # 1. HERO SLIDER
+          - label: "Hero Slider"
+            name: "heroSlider"
+            widget: "list"
+            fields:
+              - { label: "ID", name: "id", widget: "number" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+              - { label: "Desktop Image", name: "image", widget: "image" }
+              - { label: "Alt Text", name: "imageAlt", widget: "string" }
+              - { label: "Mobile Image", name: "mobileImage", widget: "image" }
+              - label: "Primary Button"
+                name: "ctaPrimary"
+                widget: "object"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Link URL", name: "href", widget: "string" }
+              - label: "Secondary Button"
+                name: "ctaSecondary"
+                widget: "object"
+                fields:
+                  - { label: "Label", name: "label", widget: "string" }
+                  - { label: "Link URL", name: "href", widget: "string" }
+
+          # 2. HERO SECTION
+          - label: "Hero Info Section"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Badge Text", name: "badge", widget: "string" }
+              - { label: "Main Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - label: "Bullet Points"
+                name: "points"
+                widget: "list"
+                required: false
+                field:
+                  name: "point"
+                  label: "Point"
+                  widget: "string"
+
+          # 3. SERVICES
+          - label: "Services"
+            name: "services"
+            widget: "list"
+            fields:
+              - { label: "Service Name", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Short Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Service Image", name: "image", widget: "image" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+              - label: "SEO Settings"
+                name: "seo"
+                widget: "object"
+                required: false
+                fields:
+                  - {
+                      label: "Meta Title",
+                      name: "title",
+                      widget: "string",
+                      required: false,
+                    }
+                  - {
+                      label: "Meta Desc",
+                      name: "description",
+                      widget: "string",
+                      required: false,
+                    }
+              - {
+                  label: "Full Content (Markdown)",
+                  name: "content",
+                  widget: "markdown",
+                }
+
+          # 4. DOCTORS (UPDATED)
+          - label: "Doctors"
+            name: "doctors"
+            widget: "list"
+            fields:
+              - { label: "Doctor Name", name: "name", widget: "string" }
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Photo", name: "image", widget: "image" }
+              - {
+                  label: "Photo Alt",
+                  name: "imageAlt",
+                  widget: "string",
+                  required: false,
+                }
+              - {
+                  label: "Qualifications",
+                  name: "qualifications",
+                  widget: "string",
+                }
+              - { label: "Specialties", name: "specialties", widget: "string" }
+
+              # --- CHANGED: Widget 'text' to 'markdown' ---
+              - { label: "Bio", name: "bio", widget: "markdown" }
+
+              - label: "Education"
+                name: "education"
+                widget: "list"
+                fields:
+                  - { label: "Degree", name: "degree", widget: "string" }
+                  - { label: "School", name: "school", widget: "string" }
+              - label: "Expertise Areas"
+                name: "expertise"
+                widget: "list"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Description", name: "desc", widget: "string" }
+
+          # 5. MACHINES
+          - label: "Machines / Technology"
+            name: "machines"
+            widget: "list"
+            fields:
+              - { label: "Machine Name", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Excerpt", name: "excerpt", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+              - { label: "Content", name: "content", widget: "markdown" }
+
+          # 6. TESTIMONIALS
+          - label: "Testimonials"
+            name: "testimonials"
+            widget: "list"
+            fields:
+              - { label: "Patient Name", name: "name", widget: "string" }
+              - { label: "Treatment", name: "treatment", widget: "string" }
+              - {
+                  label: "Rating (1-5)",
+                  name: "rating",
+                  widget: "number",
+                  value_type: "int",
+                }
+              - { label: "Review", name: "text", widget: "text" }
+              - { label: "Avatar Letter", name: "image", widget: "string" }
+
+          # 7. BLOGS
+          - label: "Blogs"
+            name: "blogs"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Category", name: "category", widget: "string" }
+              - { label: "Date", name: "date", widget: "string" }
+              - { label: "Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Cover Image", name: "image", widget: "image" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+              - {
+                  label: "Article Content",
+                  name: "content",
+                  widget: "markdown",
+                }
+
+          # 8. BRANCHES
+          - label: "Branches"
+            name: "branches"
+            widget: "list"
+            fields:
+              - { label: "Branch Name", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Address", name: "address", widget: "text" }
+              - { label: "Excerpt", name: "excerpt", widget: "text" }
+              - { label: "Cover Image", name: "image", widget: "image" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+              - { label: "Page Content", name: "content", widget: "markdown" }
+              - label: "Branch Gallery"
+                name: "gallery"
+                widget: "list"
+                required: false
+                fields:
+                  - {
+                      label: "Type",
+                      name: "type",
+                      widget: "hidden",
+                      default: "image",
+                    }
+                  - { label: "Image", name: "src", widget: "image" }
+
+          # 9. CASE STUDIES
+          - label: "Case Studies"
+            name: "cases"
+            widget: "list"
+            fields:
+              - { label: "Case Title", name: "title", widget: "string" }
+              - { label: "Slug", name: "slug", widget: "string" }
+              - { label: "Summary Text", name: "text", widget: "text" }
+              - { label: "Before/After Image", name: "image", widget: "image" }
+              - { label: "Image Alt", name: "imageAlt", widget: "string" }
+              - { label: "Case Details", name: "content", widget: "markdown" }
+
+          # 10. CLINIC INFO (UPDATED)
+          - label: "Clinic Info"
+            name: "clinicInfo"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              # --- ADDED: Content Field ---
+              - { label: "Content", name: "content", widget: "markdown" }
+
+          # 11. JOURNEY
+          - label: "Our Journey"
+            name: "journey"
+            widget: "list"
+            fields:
+              - { label: "Year", name: "year", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string" }
+              - { label: "Description", name: "desc", widget: "text" }
+              - { label: "Timeline Image", name: "img", widget: "image" }
+
+          # 12. ABOUT GALLERY
+          - label: "About Page Gallery"
+            name: "aboutGallery"
+            widget: "list"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Image", name: "image", widget: "image" }
+
+          # 13. MAIN GALLERY
+          - label: "Main Gallery"
+            name: "gallery"
+            widget: "list"
+            types:
+              - label: "Image"
+                name: "image"
+                widget: "object"
+                fields:
+                  - { label: "Image Source", name: "src", widget: "image" }
+                  - { label: "Alt Text", name: "alt", widget: "string" }
+              - label: "Video"
+                name: "video"
+                widget: "object"
+                fields:
+                  - { label: "Video URL", name: "src", widget: "string" }
+                  - { label: "Alt Text", name: "alt", widget: "string" }
+
+          # 14. JOURNALS
+          - label: "Journals & Certificates"
+            name: "journals"
+            widget: "list"
+            required: false
+            field:
+              name: "image"
+              label: "Certificate Image"
+              widget: "image"
+
+          # 15. PRIVACY POLICY
+          - label: "Privacy Policy"
+            name: "privacyPolicy"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Last Updated", name: "lastUpdated", widget: "string" }
+              - { label: "Content", name: "content", widget: "markdown" }
+
+          # 16. TERMS AND CONDITIONS
+          - label: "Terms & Conditions"
+            name: "termsAndConditions"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Last Updated", name: "lastUpdated", widget: "string" }
+              - { label: "Content", name: "content", widget: "markdown" }
