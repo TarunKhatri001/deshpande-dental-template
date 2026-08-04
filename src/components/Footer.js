@@ -18,7 +18,7 @@ const SOCIAL_ICONS = {
   whatsapp: Chat,
 };
 
-const Footer = ({ business, whatsappHref, telHref, branches = [], features = {} }) => {
+const Footer = ({ business, whatsappHref, telHref, branches = [], features = {}, copyrightYear }) => {
   const links = business.navigation.footer;
 
   const services = [
@@ -248,7 +248,7 @@ const Footer = ({ business, whatsappHref, telHref, branches = [], features = {} 
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white font-medium text-center md:text-left">
             <p>
               <span className="block md:inline">
-                {`© ${business.identity.copyright.year} ${business.identity.copyright.holder}.`}
+                {copyrightYear ? `© ${copyrightYear} ${business.identity.copyright.holder}.` : `© ${business.identity.copyright.year} ${business.identity.copyright.holder}.`}
               </span>
               <span className="hidden md:inline"> </span>
               <span className="block md:inline">All rights reserved.</span>

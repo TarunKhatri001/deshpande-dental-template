@@ -66,6 +66,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   const f = business.features ?? {};
 
+  const copyrightYear = new Date().getFullYear();
+
   const whatsappHref = f.whatsappButton !== false && business.contact.whatsapp
     ? whatsappUrl(business.contact.whatsapp)
     : undefined;
@@ -124,6 +126,7 @@ export default function RootLayout({ children }) {
           telHref={telHref}
           branches={websiteData.branches}
           features={f}
+          copyrightYear={copyrightYear}
         />
       </body>
     </html>
