@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import websiteData from "@/data/websiteData.json";
 
 export const metadata = {
@@ -36,11 +37,12 @@ export default function CasesPage() {
             className="group flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] rounded-[2rem] border border-slate-100 shadow-lg overflow-hidden"
           >
             <div className="h-64 w-full overflow-hidden relative bg-slate-100">
-              <img
+              <Image
                 src={caseItem.image}
                 alt={caseItem.imageAlt || caseItem.title}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                loading="lazy"
+                fill
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
+                unoptimized
               />
             </div>
             <div className="p-8 flex flex-col items-center text-center">
