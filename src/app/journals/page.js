@@ -12,7 +12,6 @@ export default function Journals() {
   return (
     <>
       <div className="mt-12">
-        {/* --- Header --- */}
         <div className="flex justify-center mb-16 md:mb-20">
           <div className="relative z-10">
             <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 via-white/10 to-yellow-400/30 rounded-full blur-2xl opacity-100"></div>

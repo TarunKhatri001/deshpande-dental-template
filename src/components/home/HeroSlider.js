@@ -6,7 +6,7 @@ import Link from "next/link";
 export default function HeroSlider({ slides = [] }) {
   const [index, setIndex] = useState(0);
   const timeoutRef = useRef(null);
-  const delay = 4000;
+  const delay = 3000;
   const touchStartX = useRef(null);
 
   // Safety check

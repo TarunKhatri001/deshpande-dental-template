@@ -47,34 +47,34 @@ export default async function BranchDetails({ params }) {
   }
 
   return (
-    <article className="max-w-5xl mx-auto py-12 px-6">
-      {/* 1. TITLE Section */}
-      <h1 className="text-4xl md:text-5xl lg:text-6xl text-center font-extrabold leading-tight tracking-tight text-slate-900 mb-10 max-w-4xl mx-auto">
-        {branch.title}
-      </h1>
+    <article>
+      <div className="max-w-5xl mx-auto py-12 px-6">
+        {/* 1. TITLE Section */}
+        <h1 className="text-4xl md:text-5xl lg:text-6xl text-center font-extrabold leading-tight tracking-tight text-slate-900 mb-10 max-w-4xl mx-auto">
+          {branch.title}
+        </h1>
 
-      {/* 2. IMAGE Section */}
-      <div className="mb-16 relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg">
-        <Image
-          src={branch.image}
-          alt={branch.imageAlt || branch.title}
-          fill
-          className="object-cover"
-          priority
-          unoptimized
-        />
-      </div>
+        {/* 2. IMAGE Section */}
+        <div className="mb-16 relative w-full aspect-video rounded-2xl overflow-hidden shadow-lg">
+          <Image
+            src={branch.image}
+            alt={branch.imageAlt || branch.title}
+            fill
+            className="object-cover"
+            priority
+            unoptimized
+          />
+        </div>
 
-      {/* 3. MARKDOWN Section */}
-      <div className="prose prose-lg max-w-none prose-slate prose-headings:font-bold prose-headings:text-slate-900 prose-a:text-[#009EDB] mx-auto pb-14">
-        <ReactMarkdown>{branch.content}</ReactMarkdown>
+        {/* 3. MARKDOWN Section */}
+        <div className="prose prose-lg max-w-none prose-slate prose-headings:font-bold prose-headings:text-slate-900 prose-a:text-[#009EDB] mx-auto pb-14">
+          <ReactMarkdown>{branch.content}</ReactMarkdown>
+        </div>
       </div>
 
       {/* 4. MEDIA GALLERY Section */}
       {branch.gallery && branch.gallery.length > 0 && (
-        <div className="max-w-none mx-auto">
-          <MediaGallery items={branch.gallery} />
-        </div>
+        <MediaGallery items={branch.gallery} asSlider={false} />
       )}
     </article>
   );

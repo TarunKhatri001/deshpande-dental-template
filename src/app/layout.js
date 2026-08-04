@@ -15,23 +15,51 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = websiteData.siteMetadata.siteUrl || "http://localhost:3000";
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: websiteData.siteMetadata.title,
     template: `%s | ${websiteData.siteMetadata.title.split("|")[0].trim()}`,
   },
   description: websiteData.siteMetadata.description,
   keywords: websiteData.siteMetadata.keywords,
+  alternates: {
+    canonical: "./",
+  },
   openGraph: {
     title: websiteData.siteMetadata.title,
     description: websiteData.siteMetadata.description,
-    url: websiteData.siteMetadata.siteUrl,
+    url: siteUrl,
     siteName: websiteData.siteMetadata.title,
     images: [
-      { url: websiteData.siteMetadata.ogImage, width: 1200, height: 630 },
+      {
+        url: websiteData.siteMetadata.ogImage,
+        width: 1200,
+        height: 630,
+        alt: websiteData.siteMetadata.title,
+      },
     ],
     locale: "en_IN",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: websiteData.siteMetadata.title,
+    description: websiteData.siteMetadata.description,
+    images: [websiteData.siteMetadata.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

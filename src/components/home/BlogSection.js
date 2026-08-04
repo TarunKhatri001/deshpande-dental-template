@@ -6,14 +6,32 @@ export default function BlogSection({ blogs = [] }) {
   return (
     <section className="w-full pb-12 pt-16 px-6 bg-white font-sans">
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl font-extrabold text-[#082F3E] text-center mb-16">
-          Latest Dental News
-        </h2>
+        {/* --- Header Start: Matches AdvancedMachinesSlider Style --- */}
+        <div className="flex justify-center mb-16">
+          <div className="relative z-10">
+            <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 via-white/10 to-yellow-400/30 rounded-full blur-2xl opacity-100"></div>
+            <div className="relative bg-white rounded-full px-12 py-4 shadow-sm text-center">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#082F3E] tracking-tight">
+                Latest{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B7FF] to-[#11CAB7]">
+                  Dental News
+                </span>
+              </h2>
+            </div>
+          </div>
+        </div>
+        {/* --- Header End --- */}
+
         <div className="flex flex-wrap justify-center gap-8 mb-16">
           {blogs.slice(0, 5).map((post) => (
             <article
               key={post.slug}
-              className="group flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] rounded-[2rem] border border-slate-100 overflow-hidden shadow-lg hover:-translate-y-2 transition-all"
+              className="group flex flex-col w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] rounded-3xl overflow-hidden transition-all duration-500 bg-white"
+              style={{
+                boxShadow:
+                  "0 8px 20px rgba(0,183,255,0.1), 0 4px 12px rgba(0,0,0,0.05)",
+                border: "1px solid rgba(240,240,240,1)",
+              }}
             >
               <div className="h-56 w-full overflow-hidden relative bg-slate-100">
                 <Image
@@ -41,16 +59,24 @@ export default function BlogSection({ blogs = [] }) {
                 </p>
                 <div className="mt-auto pt-2">
                   <Link
-                    href={`/blogs/${post.slug}`}
-                    className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-semibold text-sm shadow-md"
+                    href={`/blog/${post.slug}`}
+                    className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-semibold text-sm shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                   >
-                    Read Article
+                    Read Blog
                   </Link>
                 </div>
               </div>
             </article>
           ))}
         </div>
+      </div>
+      <div className="flex justify-center mt-10 relative z-30">
+        <Link
+          href="/services"
+          className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all"
+        >
+          Read All Blogs
+        </Link>
       </div>
     </section>
   );

@@ -14,11 +14,8 @@ export default function Hero({ data }) {
           <div className="relative w-[90%] sm:w-[88%] rounded-[26px] p-[2px] bg-gradient-to-br from-[#00B7FF] via-[#7EE7FF] to-[#11CAB7] shadow-[0_12px_35px_rgba(17,202,183,0.25)]">
             <div className="rounded-[24px] overflow-hidden relative h-[280px] sm:h-[380px]">
               <Image
-                src={
-                  data.image1 ||
-                  "https://static.wixstatic.com/media/ce4aaa_ae8902ada42c43868685916092fa1a0a~mv2.jpg"
-                }
-                alt="Dental operatory"
+                src={data.image1}
+                alt="Clinic Environment"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-[1.02]"
                 unoptimized
@@ -29,10 +26,7 @@ export default function Hero({ data }) {
           <div className="relative -mt-12 sm:-mt-16 ml-6 sm:ml-16 w-[90%] sm:w-[88%] rounded-[26px] p-[2px] bg-gradient-to-tr from-[#FFF9EE] via-[#FFF1D6] to-[#FFE29E] shadow-[0_12px_35px_rgba(255,209,102,0.35)]">
             <div className="rounded-[24px] overflow-hidden relative h-[240px] sm:h-[320px]">
               <Image
-                src={
-                  data.image2 ||
-                  "https://static.wixstatic.com/media/ce4aaa_c98e5b66358e412fb915c419bab832bf~mv2.jpg"
-                }
+                src={data.image2}
                 alt="Clinic auditorium"
                 fill
                 className="object-cover transition-transform duration-500 hover:scale-[1.02]"
@@ -93,13 +87,13 @@ export default function Hero({ data }) {
             <div className="mt-10 flex flex-wrap gap-4 pt-6 border-t border-slate-200 w-full justify-center lg:justify-start">
               <Link
                 href="/about-us"
-                className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-sm text-white bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-sm text-white bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
               >
                 About Us
               </Link>
               <Link
-                href="https://wa.me/8999730030"
-                className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all hover:bg-slate-50 active:scale-98"
+                href="https://wa.me/918999730030"
+                className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
               >
                 Book an Appointment
               </Link>

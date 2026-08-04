@@ -234,13 +234,13 @@ export default function ServicesSlider({ services = [] }) {
                         <div className="mt-4 flex gap-2 md:gap-3 flex-wrap justify-center">
                           <Link
                             href={`/services/${it.slug}`}
-                            className="inline-flex items-center justify-center h-9 md:h-10 px-4 md:px-5 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white text-sm md:text-base font-semibold shadow-md active:scale-98"
+                            className="inline-flex items-center justify-center h-9 md:h-10 px-4 md:px-5 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white text-sm md:text-base font-semibold shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                           >
                             Learn More
                           </Link>
                           <Link
-                            href="https://wa.me/8999730030"
-                            className="inline-flex items-center justify-center h-9 md:h-10 px-4 md:px-5 rounded-full font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all hover:bg-slate-50 active:scale-98"
+                            href="https://wa.me/918999730030"
+                            className="inline-flex items-center justify-center h-9 md:h-10 px-4 md:px-5 rounded-full font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                           >
                             Book
                           </Link>
@@ -255,9 +255,12 @@ export default function ServicesSlider({ services = [] }) {
         </div>
       </div>
       <div className="flex justify-center -mt-6 relative z-30">
-        <button className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all">
+        <Link
+          href="/services"
+          className="inline-flex items-center justify-center h-[50px] px-7 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.30)] transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+        >
           View All Services
-        </button>
+        </Link>
       </div>
     </section>
   );

@@ -19,33 +19,54 @@ const Footer = () => {
     { name: "Doctors", href: "/about-us#about-doctors" },
     { name: "Services", href: "/services" },
     { name: "Machines", href: "/#machines" },
-    { name: "Cases", href: "/#cases" },
+    { name: "Cases", href: "/cases" },
     { name: "Gallery", href: "/gallery" },
-    { name: "Contact", href: "https://wa.me/8999730030" },
+    { name: "Contact", href: "https://wa.me/918999730030" },
     { name: "Journals", href: "/journals" },
     { name: "Blog", href: "/blog" },
   ];
 
   const services = [
-    { name: "Dental Implants", href: "/services/dental-implants" },
+    { name: "Dental Implants", href: "/services/dental-implants-solapur" },
     {
       name: "Full Mouth Rehabilitation",
-      href: "/services/full-mouth-rehabilitation",
+      href: "/services/full-mouth-rehabilitation-solapur",
     },
-    { name: "Veneers", href: "/serices/veneers" },
-    { name: "Smile Designing", href: "/serices/aesthetic-restorations" },
-    { name: "Crowns & Bridges", href: "/services/crowns-and-bridges" },
-    { name: "Root Canal Treatment", href: "/serices/root-canal" },
-    { name: "Braces", href: "/services/braces" },
-    { name: "Kids Dental", href: "/services/pediatic" },
-    { name: "Tooth Extraction", href: "/serices/tooth-extraction" },
-    { name: "Complete and Partial Dentures", href: "/serices/denture" },
+    {
+      name: "Complete and Partial Dentures",
+      href: "/services/dentures-solapur",
+    },
+    { name: "Veneers", href: "/serices/dental-veneers-solapur" },
+    {
+      name: "Smile Designing",
+      href: "/services/smile-design-aesthetic-restoration-solapur",
+    },
+    {
+      name: "Crowns & Bridges",
+      href: "/services/dental-crowns-bridges-solapur",
+    },
+    {
+      name: "Teeth Whitening",
+      href: "/services/teeth-whitening-solapur",
+    },
+    {
+      name: "Root Canal Treatment",
+      href: "/services/root-canal-treatment-solapur",
+    },
+    {
+      name: "Tooth Preservation (Dental Fillings)",
+      href: "/services/tooth-preservation-fillings-solapur",
+    },
+    {
+      name: "TMJ Disorder Management",
+      href: "/services/tmj-disorders-management-solapur",
+    },
   ];
 
   const socialMedia = [
     { Icon: Instagram, link: "https://www.instagram.com/dr.deshpandedental/" },
     { Icon: Facebook, link: "https://www.facebook.com/deshpandedental" },
-    { Icon: Chat, link: "https://wa.me/8999730030" },
+    { Icon: Chat, link: "https://wa.me/918999730030" },
   ];
 
   return (
@@ -74,7 +95,7 @@ const Footer = () => {
           </div>
 
           <Link
-            href="https://wa.me/8999730030"
+            href="https://wa.me/918999730030"
             target="_blank"
             rel="noopener noreferrer"
             className="relative z-10 bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-[0_0_30px_rgba(0,183,255,0.4)] transition-all duration-300 flex items-center gap-2 group transform hover:-translate-y-1 active:scale-95"
@@ -96,7 +117,7 @@ const Footer = () => {
             <div className="col-span-2 md:col-span-4 space-y-6">
               <div className="flex items-center gap-5">
                 <img
-                  src="/logo-bw.png"
+                  src="/assets/uploads/logo-bw.png"
                   alt="Deshpande Dental Care Logo"
                   className="w-16 h-16 md:w-18 md:h-18 object-contain"
                   onError={(e) => {
@@ -180,12 +201,14 @@ const Footer = () => {
                       Hospital, Besides District Court, Solapur 413003
                     </a>
                   </p>
+                  <br />
                   <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
                     <a href="https://www.google.com/maps/dir//Shop+No.+4,+Kalyani+Majestic,+Plot+No.+18,+2,+Hotgi+Rd,+near+H.P.+Gas+Godown,+Antrolikar+Nagar,+Solapur,+Maharashtra+413003/@26.8173623,75.8185309,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc5db7391905e4b:0x43e61c3f051e3c92!2m2!1d75.9195395!2d17.6477744?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D">
                       Plot No. 18, Shop No. 4, Kalyani Majestic, Near H.P, Gas
                       Godown, Antrolikar Nagar -2, Hotgi Road, Solapur 413003
                     </a>
                   </p>
+                  <br />
                   <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
                     <a href="https://www.google.com/maps/dir//Plot+No.34,+Block+No.+13+%26+14,+Besides+Mehta+School,+Vishal+Nagar,+Jule,+Solapur,+Maharashtra+413004/@26.8173623,75.8185309,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc5db71c582d439:0x28a822309b6f62a6!2m2!1d75.9032454!2d17.6355457?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D">
                       Plot No. 34, Block No. 13 & 14, Besides Mehta School,

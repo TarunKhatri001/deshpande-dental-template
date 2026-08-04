@@ -9,19 +9,19 @@ const HeroSlider = () => {
   const images = [
     {
       id: 1,
-      url: "/assets/jule-solapur/20220628084242_IMG_1076.jpg",
+      url: "/assets/uploads/jule-solapur-21.webp",
     },
     {
       id: 2,
-      url: "/assets/jule-solapur/IMG-20220629-WA0020.jpg",
+      url: "/assets/uploads/jule-solapur-57.webp",
     },
     {
       id: 3,
-      url: "/assets/jule-solapur/20220628195527_IMG_1239.jpg",
+      url: "/assets/uploads/jule-solapur-53.webp",
     },
     {
       id: 4,
-      url: "/assets/jule-solapur/IMG-20220629-WA0003.jpg",
+      url: "/assets/uploads/jule-solapur-16.webp",
     },
   ];
 

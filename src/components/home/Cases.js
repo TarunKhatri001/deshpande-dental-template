@@ -7,10 +7,19 @@ export default function Cases({ openCase, cases = [] }) {
   const items = cases;
   const INTERVAL_MS = 2000;
   const itemCount = items.length;
+
   const [index, setIndex] = useState(0);
   const [itemWidth, setItemWidth] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
   const [windowWidth, setWindowWidth] = useState(1200);
+
+  // 1. New State for Dynamic Container Height
+  const [trackHeight, setTrackHeight] = useState("auto");
+
+  // 2. Refs to store all DOM elements for cards to measure them
+  const cardRefs = useRef([]);
+
+  const [arrowTopPos, setArrowTopPos] = useState(150);
   const viewportRef = useRef(null);
   const timerRef = useRef(null);
   const startX = useRef(null);
@@ -22,6 +31,19 @@ export default function Cases({ openCase, cases = [] }) {
     return 1;
   }
 
+  // Helper to measure active card height
+  const updateHeight = (currentIdx, visible) => {
+    // Only apply dynamic height on mobile (1 card visible)
+    if (visible === 1 && cardRefs.current[currentIdx]) {
+      const activeCardHeight = cardRefs.current[currentIdx].clientHeight;
+      // Add 64px buffer for the py-8 padding (32px top + 32px bottom)
+      setTrackHeight(`${activeCardHeight + 64}px`);
+    } else {
+      // On desktop, let CSS handle it naturally
+      setTrackHeight("auto");
+    }
+  };
+
   useEffect(() => {
     setWindowWidth(window.innerWidth);
     function measure() {
@@ -31,7 +53,8 @@ export default function Cases({ openCase, cases = [] }) {
       setWindowWidth(vw);
       const visible = getVisibleCount(vw);
       setVisibleCount(visible);
-      const sideMargin = visible === 1 ? 24 : 12;
+
+      const sideMargin = visible === 1 ? 12 : 12;
       const totalMarginSpace =
         (visible - 1) * (sideMargin * 2) + sideMargin * 2;
       const calculated = Math.floor(
@@ -39,9 +62,19 @@ export default function Cases({ openCase, cases = [] }) {
       );
       const cardWidth = Math.max(220, calculated);
       setItemWidth(cardWidth);
+
+      // Arrow position estimation
+      const estimatedImgHeight = cardWidth * 0.7;
+      setArrowTopPos(32 + estimatedImgHeight / 2);
+
       setIndex((currentIdx) => {
         const maxScrollIndex = Math.max(0, itemCount - visible);
-        return Math.min(currentIdx, maxScrollIndex);
+        const newIndex = Math.min(currentIdx, maxScrollIndex);
+
+        // Update height immediately on resize
+        // We use a small timeout to let the DOM render the new width first
+        setTimeout(() => updateHeight(newIndex, visible), 50);
+        return newIndex;
       });
     }
     measure();
@@ -49,11 +82,16 @@ export default function Cases({ openCase, cases = [] }) {
     return () => window.removeEventListener("resize", measure);
   }, [itemCount]);
 
+  // Update height whenever index changes (slider moves)
   useEffect(() => {
     if (!itemWidth) return;
+
+    // Update height for the new slide
+    updateHeight(index, visibleCount);
+
     startAuto();
     return stopAuto;
-  }, [itemWidth, visibleCount]);
+  }, [index, itemWidth, visibleCount]); // Added index dependency to trigger height change
 
   function stopAuto() {
     if (timerRef.current) {
@@ -110,7 +148,7 @@ export default function Cases({ openCase, cases = [] }) {
     deltaX.current = 0;
   }
 
-  const sideMargin = visibleCount === 1 ? 24 : 12;
+  const sideMargin = visibleCount === 1 ? 12 : 12;
   const cardOuter = itemWidth + sideMargin * 2;
   const translate = -index * cardOuter;
   const centerOffset = Math.floor(visibleCount / 2);
@@ -118,8 +156,8 @@ export default function Cases({ openCase, cases = [] }) {
   const trackWidth = itemCount * cardOuter;
 
   return (
-    <section className="w-full mx-auto px-6 py-12 font-sans bg-white">
-      <div className="flex justify-center mb-8">
+    <section className="w-full mx-auto px-0 md:px-6 py-12 font-sans bg-white">
+      <div className="flex justify-center mb-8 px-4">
         <div className="relative z-10">
           <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 via-white/10 to-yellow-400/30 rounded-full blur-2xl opacity-100"></div>
           <div className="relative bg-white rounded-full px-12 py-4 shadow-sm">
@@ -134,7 +172,7 @@ export default function Cases({ openCase, cases = [] }) {
       </div>
 
       <div
-        className="relative"
+        className="relative px-0"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
@@ -142,38 +180,56 @@ export default function Cases({ openCase, cases = [] }) {
         <button
           aria-label="Previous"
           onClick={prev}
-          className="absolute left-2 md:-left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95"
+          style={{ top: `${arrowTopPos}px` }}
+          className="absolute left-4 md:-left-4 -translate-y-1/2 z-50 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/95 shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95 text-[#009EDB]"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <svg
+            className="w-4 h-4 md:w-5 md:h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
             <path
               d="M15 18l-6-6 6-6"
-              stroke="#009EDB"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </button>
-        <button
-          aria-label="Next"
-          onClick={next}
-          className="absolute right-2 md:-right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white/90 shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <path
-              d="M9 6l6 6-6 6"
-              stroke="#009EDB"
-              strokeWidth="2.2"
+              stroke="currentColor"
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
         </button>
 
-        <div className="px-4 overflow-hidden">
-          <div ref={viewportRef} className="py-8">
+        <button
+          aria-label="Next"
+          onClick={next}
+          style={{ top: `${arrowTopPos}px` }}
+          className="absolute right-4 md:-right-4 -translate-y-1/2 z-50 w-10 h-10 md:w-12 md:h-12 rounded-full bg-white/95 shadow-lg flex items-center justify-center transition hover:scale-105 active:scale-95 text-[#009EDB]"
+        >
+          <svg
+            className="w-4 h-4 md:w-5 md:h-5"
+            viewBox="0 0 24 24"
+            fill="none"
+          >
+            <path
+              d="M9 6l6 6-6 6"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </button>
+
+        {/* 3. CONTAINER HEIGHT ANIMATION 
+           - 'height' style is controlled by state
+           - transition-[height] makes it slide smoothly
+        */}
+        <div
+          className="overflow-hidden w-full transition-[height] duration-300 ease-in-out"
+          style={{ height: trackHeight }}
+        >
+          <div ref={viewportRef} className="py-8 w-full h-full">
             <div
-              className="flex items-stretch transition-transform duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
+              className="flex items-start transition-transform duration-500 ease-[cubic-bezier(.2,.9,.2,1)]"
               style={{
                 width: `${trackWidth}px`,
                 transform: `translateX(${translate}px)`,
@@ -185,42 +241,45 @@ export default function Cases({ openCase, cases = [] }) {
                 return (
                   <div
                     key={i}
+                    // 4. Attach Ref here
+                    ref={(el) => (cardRefs.current[i] = el)}
                     style={{
                       width: `${itemWidth}px`,
                       margin: `0 ${sideMargin}px`,
                     }}
                   >
                     <div
-                      className="rounded-3xl h-full transition-all duration-500 overflow-hidden flex flex-col"
+                      className="rounded-3xl h-auto transition-all duration-500 overflow-hidden flex flex-col bg-white"
                       style={{
                         transform: `scale(1)`,
                         opacity: isCenter ? 1 : 0.95,
                         zIndex: isCenter ? 20 : 1,
                         position: "relative",
-                        // ORIGINAL STYLE RESTORED
-                        background:
-                          "linear-gradient(180deg,#ffffff 0%,#fefcf8 100%), radial-gradient(260px 160px at 12% 8%, rgba(0,183,255,0.18), transparent 45%), radial-gradient(260px 160px at 88% 92%, rgba(255,209,102,0.55), transparent 40%), radial-gradient(220px 120px at 10% 10%, rgba(0,183,255,0.22), transparent 30%), radial-gradient(220px 120px at 90% 90%, rgba(255,209,102,0.42), transparent 30%)",
                         boxShadow:
-                          "0 10px 28px rgba(0,183,255,0.12), 0 6px 18px rgba(255,209,102,0.20)",
-                        border: "1px solid rgba(255,255,255,0.6)",
+                          "0 10px 30px -10px rgba(0,0,0,0.1), 0 4px 12px rgba(0,0,0,0.05)",
+                        border: "1px solid rgba(240,240,240,1)",
                       }}
                     >
-                      <div className="w-full h-48 md:h-80 relative bg-slate-100 flex-shrink-0">
+                      <div className="w-full relative bg-slate-100 flex-shrink-0">
+                        {/* 5. IMAGE:
+                          I removed the max-h constraint for mobile so the button moves naturally 
+                          based on image height. I kept the limit for desktop (md:max-h).
+                        */}
                         <Image
                           src={it.image}
                           alt={it.title}
-                          fill
-                          className="object-cover"
+                          width={0}
+                          height={0}
+                          sizes="100vw"
+                          className="w-full h-auto md:max-h-[450px] object-cover"
                           unoptimized
                         />
                       </div>
-                      <div className="flex flex-col items-center text-center p-6 flex-grow">
-                        <h3 className="text-xl font-bold text-[#082F3E] mb-3">
+
+                      <div className="flex flex-col items-center text-center p-6 pt-8 flex-grow">
+                        <h3 className="text-lg md:text-xl font-bold text-[#082F3E] mb-3 leading-tight">
                           {it.title}
                         </h3>
-                        <p className="text-sm leading-relaxed text-slate-600 mb-6 flex-grow">
-                          {it.text}
-                        </p>
                         <Link
                           href={`/cases/${it.slug}`}
                           className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-semibold text-sm shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
@@ -235,6 +294,15 @@ export default function Cases({ openCase, cases = [] }) {
             </div>
           </div>
         </div>
+      </div>
+
+      <div className="flex justify-center mt-5 relative z-30 px-4">
+        <Link
+          href="/cases"
+          className="inline-flex items-center justify-center h-[50px] px-8 rounded-[28px] font-semibold text-slate-900 bg-white border border-[#00B7FF] shadow-[0_0px_24px_rgba(17,202,183,0.25)] transition-all active:scale-95"
+        >
+          View All Cases
+        </Link>
       </div>
     </section>
   );

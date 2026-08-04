@@ -2,6 +2,7 @@ import Image from "next/image";
 import ReactMarkdown from "react-markdown";
 import websiteData from "../../../data/websiteData.json";
 import Cases from "@/components/home/Cases";
+import MediaGallery from "@/components/MediaGallery";
 
 export async function generateStaticParams() {
   if (!websiteData.cases) return [];
@@ -11,8 +12,24 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = websiteData.cases.find((p) => p.slug === slug);
-  if (!post) return { title: "Case Not Found" };
-  return { title: post.title, description: post.text };
+
+  if (!post) return { title: "Post Not Found" };
+
+  return {
+    // Priority: Custom SEO Title -> Default Blog Title
+    title: post.seo?.metaTitle || post.title,
+
+    // Priority: Custom SEO Desc -> Default Excerpt
+    description: post.seo?.metaDescription || post.text,
+
+    // Open Graph for Social Sharing
+    openGraph: {
+      title: post.seo?.metaTitle || post.title,
+      description: post.seo?.metaDescription || post.text,
+      images: [{ url: post.image, alt: post.imageAlt || post.title }],
+      type: "article",
+    },
+  };
 }
 
 export default async function CaseDetails({ params }) {
@@ -24,23 +41,11 @@ export default async function CaseDetails({ params }) {
   return (
     <>
       <article className="max-w-5xl mx-auto py-12 px-6">
-        <h1 className="text-4xl md:text-5xl font-extrabold text-center text-[#082F3E] mb-10">
-          {post.title}
-        </h1>
-        <div className="relative w-full aspect-video rounded-3xl overflow-hidden shadow-xl mb-10 bg-slate-100">
-          <Image
-            src={post.image}
-            alt={post.imageAlt || post.title}
-            fill
-            className="object-cover"
-            priority
-            unoptimized
-          />
-        </div>
         <div className="prose prose-lg max-w-none prose-slate mx-auto">
-          <ReactMarkdown>{post.content}</ReactMarkdown>
+          <h1>{post.title}</h1>
         </div>
       </article>
+      <MediaGallery items={post.gallery} asSlider={false} />
       <Cases openCase={slug} cases={websiteData.cases} />
     </>
   );

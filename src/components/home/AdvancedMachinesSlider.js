@@ -11,6 +11,9 @@ export default function AdvancedMachinesSlider({ machines }) {
   const [viewportWidth, setViewportWidth] = useState(1200);
   const [visibleCount, setVisibleCount] = useState(3);
 
+  // Ref to track visibleCount without triggering re-renders or changing hook dependencies
+  const visibleCountRef = useRef(3);
+
   const viewportRef = useRef(null);
   const timerRef = useRef(null);
   const startX = useRef(null);
@@ -30,6 +33,7 @@ export default function AdvancedMachinesSlider({ machines }) {
 
       const visible = getVisibleCount(window.innerWidth);
       setVisibleCount(visible);
+      visibleCountRef.current = visible; // Update the ref immediately
 
       let calculated;
       if (visible === 1) {
@@ -55,7 +59,7 @@ export default function AdvancedMachinesSlider({ machines }) {
   useEffect(() => {
     startAuto();
     return stopAuto;
-  }, [index]);
+  }, [index]); // Dependency array reverted to [index] to fix the HMR error
 
   function stopAuto() {
     if (timerRef.current) {
@@ -67,18 +71,50 @@ export default function AdvancedMachinesSlider({ machines }) {
   function startAuto() {
     stopAuto();
     timerRef.current = setInterval(() => {
-      setIndex((s) => (s + 1) % itemCount);
+      setIndex((s) => {
+        // Access the current value from the Ref inside the interval
+        const currentVisible = visibleCountRef.current;
+
+        // Mobile Logic
+        if (currentVisible === 1) {
+          return (s + 1) % itemCount;
+        }
+
+        // Desktop Logic
+        if (s >= itemCount - currentVisible) {
+          return 0;
+        }
+        return s + 1;
+      });
     }, INTERVAL_MS);
   }
 
   function next() {
     stopAuto();
-    setIndex((s) => (s + 1) % itemCount);
+    setIndex((s) => {
+      if (visibleCount === 1) {
+        return (s + 1) % itemCount;
+      }
+
+      if (s >= itemCount - visibleCount) {
+        return 0;
+      }
+      return s + 1;
+    });
   }
 
   function prev() {
     stopAuto();
-    setIndex((s) => (s - 1 < 0 ? itemCount - 1 : s - 1));
+    setIndex((s) => {
+      if (visibleCount === 1) {
+        return s - 1 < 0 ? itemCount - 1 : s - 1;
+      }
+
+      if (s - 1 < 0) {
+        return Math.max(0, itemCount - visibleCount);
+      }
+      return s - 1;
+    });
   }
 
   function onTouchStart(e) {
@@ -117,7 +153,7 @@ export default function AdvancedMachinesSlider({ machines }) {
   return (
     <section
       id="machines"
-      className="w-full mx-auto px-0 md:px-6 py-16 font-sans bg-white overflow-hidden flex flex-col machines-center"
+      className="w-full mx-auto px-2 md:px-12 py-16 font-sans bg-white overflow-hidden flex flex-col items-center"
     >
       <div className="flex justify-center mb-12">
         <div className="relative z-10">
@@ -134,14 +170,14 @@ export default function AdvancedMachinesSlider({ machines }) {
       </div>
 
       <div
-        className="relative w-full max-w-[1400px]"
+        className="relative w-full"
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
         <button
           onClick={prev}
-          className="flex absolute left-2 md:-left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white shadow-lg machines-center justify-center transition hover:scale-105 active:scale-95 border border-slate-100"
+          className="flex absolute left-2 md:-left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white shadow-lg items-center justify-center transition hover:scale-105 active:scale-95 border border-slate-100"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path
@@ -156,7 +192,7 @@ export default function AdvancedMachinesSlider({ machines }) {
 
         <button
           onClick={next}
-          className="flex absolute right-2 md:-right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white shadow-lg machines-center justify-center transition hover:scale-105 active:scale-95 border border-slate-100"
+          className="flex absolute right-2 md:-right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-12 rounded-full bg-white shadow-lg items-center justify-center transition hover:scale-105 active:scale-95 border border-slate-100"
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
             <path
@@ -203,7 +239,7 @@ export default function AdvancedMachinesSlider({ machines }) {
                         border: "1px solid rgba(240,240,240,1)",
                       }}
                     >
-                      <div className="w-full h-48 md:h-64 relative bg-slate-100 flex-shrink-0">
+                      <div className="w-full h-52 md:h-72 relative bg-slate-100 flex-shrink-0">
                         <img
                           src={it.image}
                           alt={it.title}
@@ -216,7 +252,7 @@ export default function AdvancedMachinesSlider({ machines }) {
                         />
                       </div>
 
-                      <div className="flex flex-col machines-center text-center p-5 flex-grow">
+                      <div className="flex flex-col items-center text-center p-5 flex-grow">
                         <h3 className="text-lg md:text-xl font-bold text-[#082F3E] mb-2 text-center">
                           {it.title}
                         </h3>
@@ -227,7 +263,7 @@ export default function AdvancedMachinesSlider({ machines }) {
 
                         <Link
                           href={`/machines/${it.slug}`}
-                          className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-semibold text-sm shadow-md transition-all hover:shadow-lg active:scale-95"
+                          className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-semibold text-sm shadow-md transition-all hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
                         >
                           Learn More
                         </Link>
