@@ -1,57 +1,48 @@
-import Head from "next/head"; // Import Head for SEO
 import { Calendar } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import websiteData from "../../data/websiteData.json";
+import { business } from "@/config";
 
-export default function Blogs({ openedBlog }) {
+export const metadata = {
+  title: `Dental Health Blog | ${business.identity.name} Solapur`,
+  description:
+    "Read expert dental advice from Dr. Varun and Dr. Rucha Deshpande. Articles on Dental Implants, Root Canals, Oral Hygiene, and patient case studies in Solapur.",
+  metadataBase: new URL(business.seo.siteUrl),
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    title: `Dental Health Blog | ${business.identity.name} Solapur`,
+    description:
+      "Read expert dental advice from Dr. Varun and Dr. Rucha Deshpande. Articles on Dental Implants, Root Canals, Oral Hygiene, and patient case studies in Solapur.",
+    siteName: business.seo.siteName,
+    locale: business.identity.locale,
+    type: "website",
+  },
+};
+
+export default function Blogs() {
   const blogPosts = websiteData.blogs;
 
   return (
     <>
-      {/* SEO Metadata: 
-         Only render this if we are on the main Blog List page (not inside a specific article).
-         If 'openedBlog' exists, we assume this component is just a "Related Posts" section.
-      */}
-      {!openedBlog && (
-        <Head>
-          <title>Dental Health Blog | Deshpande Dental Care Solapur</title>
-          <meta
-            name="description"
-            content="Read expert dental advice from Dr. Varun and Dr. Rucha Deshpande. Articles on Dental Implants, Root Canals, Oral Hygiene, and patient case studies in Solapur."
-          />
-        </Head>
-      )}
 
       <section className="w-full mx-auto px-6 py-12 pb-20 font-sans bg-white">
         <div className="flex justify-center mb-12 md:mb-16">
           <div className="relative z-10">
             <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 via-white/10 to-yellow-400/30 rounded-full blur-2xl opacity-100"></div>
             <div className="relative bg-white rounded-full px-8 md:px-12 py-3 md:py-4 shadow-sm text-center">
-              {openedBlog ? (
-                <h2 className="text-2xl md:text-4xl font-extrabold text-[#082F3E] tracking-tight">
-                  More{" "}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B7FF] to-[#11CAB7]">
-                    Blogs
-                  </span>
-                </h2>
-              ) : (
-                <h2 className="text-2xl md:text-4xl font-extrabold text-[#082F3E] tracking-tight">
+              <h2 className="text-2xl md:text-4xl font-extrabold text-[#082F3E] tracking-tight">
                   All{" "}
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B7FF] to-[#11CAB7]">
                     Blogs
                   </span>
                 </h2>
-              )}
             </div>
           </div>
         </div>
 
         <div className="flex flex-wrap justify-center gap-8">
           {blogPosts.map((post) => {
-            // Skip the currently opened blog if this is used as a "Related Posts" section
-            if (openedBlog && post.slug === openedBlog) return null;
-
             return (
               <article
                 key={post.slug}
