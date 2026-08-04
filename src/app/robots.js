@@ -1,7 +1,9 @@
+import { getSiteUrl } from "@/config";
+
 export const dynamic = "force-static";
 
 export default function robots() {
-  const baseUrl = "https://www.deshpandedental.com/";
+  const baseUrl = getSiteUrl();
 
   return {
     rules: {

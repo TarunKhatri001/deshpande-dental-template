@@ -12,19 +12,14 @@ import {
   Clock,
 } from "lucide-react";
 
-const Footer = () => {
-  const links = [
-    { name: "Home", href: "/" },
-    { name: "About Us", href: "/about-us" },
-    { name: "Doctors", href: "/about-us#about-doctors" },
-    { name: "Services", href: "/services" },
-    { name: "Machines", href: "/#machines" },
-    { name: "Cases", href: "/cases" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Contact", href: "https://wa.me/918999730030" },
-    { name: "Journals", href: "/journals" },
-    { name: "Blog", href: "/blog" },
-  ];
+const SOCIAL_ICONS = {
+  instagram: Instagram,
+  facebook: Facebook,
+  whatsapp: Chat,
+};
+
+const Footer = ({ business, whatsappHref, telHref }) => {
+  const links = business.navigation.footer;
 
   const services = [
     { name: "Dental Implants", href: "/services/dental-implants-solapur" },
@@ -63,11 +58,28 @@ const Footer = () => {
     },
   ];
 
-  const socialMedia = [
-    { Icon: Instagram, link: "https://www.instagram.com/dr.deshpandedental/" },
-    { Icon: Facebook, link: "https://www.facebook.com/deshpandedental" },
-    { Icon: Chat, link: "https://wa.me/918999730030" },
-  ];
+  // Original footer design: when the name suffix starts with "&", the
+  // ampersand stays at the end of the first name line
+  // (e.g. "Deshpande Dental Care &" / "Implant Centre").
+  const suffix = (business.identity.nameSuffix || "").trimStart();
+  const suffixStartsWithAmpersand = suffix.startsWith("&");
+  const nameFirstLine = suffixStartsWithAmpersand
+    ? `${business.identity.name} &`
+    : business.identity.name;
+  const nameSecondLine = suffixStartsWithAmpersand
+    ? suffix.slice(1).trimStart()
+    : suffix;
+
+  const showCredits = Boolean(
+    business.credits && business.credits.label && business.credits.url
+  );
+
+  const socialMedia = (business.social ?? [])
+    .map((item) => ({
+      Icon: SOCIAL_ICONS[item.platform],
+      link: item.platform === "whatsapp" ? whatsappHref : item.url,
+    }))
+    .filter((item) => Boolean(item.Icon && item.link));
 
   return (
     <footer className="relative w-full font-sans">
@@ -95,7 +107,7 @@ const Footer = () => {
           </div>
 
           <Link
-            href="https://wa.me/918999730030"
+            href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="relative z-10 bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] text-white font-bold py-4 px-8 rounded-full shadow-lg hover:shadow-[0_0_30px_rgba(0,183,255,0.4)] transition-all duration-300 flex items-center gap-2 group transform hover:-translate-y-1 active:scale-95"
@@ -117,8 +129,8 @@ const Footer = () => {
             <div className="col-span-2 md:col-span-4 space-y-6">
               <div className="flex items-center gap-5">
                 <img
-                  src="/assets/uploads/logo-bw.png"
-                  alt="Deshpande Dental Care Logo"
+                  src={business.branding.logoMonochrome.src}
+                  alt={business.branding.logoMonochrome.alt}
                   className="w-16 h-16 md:w-18 md:h-18 object-contain"
                   onError={(e) => {
                     e.target.style.display = "none"; // Hide if missing
@@ -126,17 +138,20 @@ const Footer = () => {
                 />
                 <div>
                   <span className="text-xl md:text-2xl font-bold text-white block leading-tight">
-                    Deshpande Dental Care &
-                    <span className="text-[#11CAB7] block">Implant Centre</span>
+                    {nameFirstLine}
+                    {nameSecondLine && (
+                      <span className="text-[#11CAB7] block">
+                        {nameSecondLine}
+                      </span>
+                    )}
                   </span>
                   <span className="text-[10px] tracking-widest text-slate-400 uppercase">
-                    Solapur Clinic
+                    {business.identity.locationLabel}
                   </span>
                 </div>
               </div>
               <p className="text-slate-400 text-sm leading-relaxed pr-4">
-                We combine cutting-edge technology with personalized attention
-                to give you the smile you deserve.
+                {business.identity.footerTagline}
               </p>
               <div className="flex gap-3 pt-2">
                 {socialMedia.map(({ Icon, link }, i) => (
@@ -222,13 +237,14 @@ const Footer = () => {
                     </div>
                     <div>
                       <a
-                        href="tel:+918999730030"
+                        href={telHref}
                         className="text-white font-bold text-sm hover:underline"
                       >
-                        +91 89997 30030
+                        {business.contact.phone?.display}
                       </a>
                       <p className="text-xs text-slate-500 flex items-center gap-1">
-                        <Clock size={10} /> 10am-8pm
+                        <Clock size={10} />
+                        {business.hours?.display ? ` ${business.hours.display}` : ""}
                       </p>
                     </div>
                   </div>
@@ -241,22 +257,24 @@ const Footer = () => {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white font-medium text-center md:text-left">
             <p>
               <span className="block md:inline">
-                © 2025 Deshpande Dental Care & Implant Centre.
+                {`© ${business.identity.copyright.year} ${business.identity.copyright.holder}.`}
               </span>
               <span className="hidden md:inline"> </span>
               <span className="block md:inline">All rights reserved.</span>
             </p>
-            <p>
-              Designed and Managed by{" "}
-              <a
-                href="https://krilog.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-yellow-200 underline hover:text-yellow-300 transition-colors"
-              >
-                Krilog Technologies Pvt. Ltd.
-              </a>
-            </p>
+            {showCredits && (
+              <p>
+                Designed and Managed by{" "}
+                <a
+                  href={business.credits.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-yellow-200 underline hover:text-yellow-300 transition-colors"
+                >
+                  {business.credits.label}
+                </a>
+              </p>
+            )}
             <div className="flex gap-6">
               <Link
                 href="/privacy-policy"

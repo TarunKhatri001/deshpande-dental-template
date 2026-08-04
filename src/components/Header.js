@@ -2,7 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 
-export default function Header() {
+export default function Header({ business, whatsappHref }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
   const [headerHeight, setHeaderHeight] = useState(0); // State for dynamic height
@@ -11,14 +11,7 @@ export default function Header() {
   const headerRef = useRef(null); // Ref for the main header
   const lastScrollY = useRef(0);
 
-  const navLinks = [
-    { name: "About Us", href: "/about-us" },
-    { name: "Services", href: "/services" },
-    { name: "Cases", href: "/cases" },
-    { name: "Gallery", href: "/gallery" },
-    { name: "Journals", href: "/journals" },
-    { name: "Blog", href: "/blog" },
-  ];
+  const navLinks = business.navigation.header;
 
   // 1. Measure Header Height to prevent overlap
   useEffect(() => {
@@ -95,15 +88,15 @@ export default function Header() {
             <div className="flex items-center justify-between rounded-[26px] bg-[linear-gradient(to_bottom,_#DDF7FF_0%,_#FFFFFF_50%,_#DDF7FF_100%)] backdrop-blur-xl px-5 sm:px-6 lg:px-10 py-4">
               <Link href="/" className="flex items-center gap-2 sm:gap-4">
                 <img
-                  src="/assets/uploads/logo.webp"
-                  alt="Deshpande Dental Care Logo"
+                  src={business.branding.logo.src}
+                  alt={business.branding.logo.alt}
                   className="w-[40px] h-[40px] sm:w-[50px] sm:h-[50px] lg:w-[60px] lg:h-[60px] shrink-0"
                 />
                 <h1 className="text-[#08303E] text-[0.85rem] sm:text-[1.1rem] lg:text-[1.35rem] font-extrabold leading-tight">
-                  Deshpande Dental Care
+                  {business.identity.name}
                   <br className="block" />
                   <span className="font-semibold text-[#1D7A8C]">
-                    & Implant Centre
+                    {business.identity.nameSuffix}
                   </span>
                 </h1>
               </Link>
@@ -122,7 +115,7 @@ export default function Header() {
               </nav>
 
               <Link
-                href="https://wa.me/918999730030"
+                href={whatsappHref}
                 className="hidden xl:inline-flex items-center justify-center h-[45px] lg:h-[50px] px-6 lg:px-7 rounded-[28px] font-bold text-white bg-gradient-to-r from-[#00B7FF] to-[#11CAB7] transition-transform hover:-translate-y-0.5 relative overflow-hidden text-sm lg:text-base"
               >
                 Contact Us
@@ -183,7 +176,7 @@ export default function Header() {
                 ))}
                 <hr className="border-gray-100" />
                 <Link
-                  href="https://wa.me/918999730030"
+                  href={whatsappHref}
                   onClick={() => setIsMenuOpen(false)}
                   className="w-full h-[50px] flex items-center justify-center rounded-[28px] font-bold text-white bg-gradient-to-r from-[#00B7FF] to-[#11CAB7]"
                 >

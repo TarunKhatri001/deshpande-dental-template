@@ -4,6 +4,8 @@ import "./globals.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import websiteData from "@/data/websiteData.json";
+import { business } from "@/config";
+import { whatsappUrl, telUrl } from "@/lib/links";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -64,14 +66,25 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const whatsappHref = business.contact.whatsapp
+    ? whatsappUrl(business.contact.whatsapp)
+    : undefined;
+  const telHref = business.contact.phone
+    ? telUrl(business.contact.phone.tel)
+    : undefined;
+
   return (
     <html lang="en">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
       >
-        <Header />
+        <Header business={business} whatsappHref={whatsappHref} />
         <main>{children}</main>
-        <Footer />
+        <Footer
+          business={business}
+          whatsappHref={whatsappHref}
+          telHref={telHref}
+        />
       </body>
     </html>
   );
