@@ -77,6 +77,18 @@ const businessConfig = {
     },
   },
 
+  theme: {
+    colors: {
+      primary: "#00B7FF",
+      secondary: "#11CAB7",
+      ink: "#08303E",
+      inkHeading: "#082F3E",
+      inkDark: "#02161e",
+      accent: "#1D7A8C",
+      highlight: "#ffd166",
+    },
+  },
+
   social: [
     {
       platform: "instagram",

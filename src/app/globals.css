@@ -6,18 +6,38 @@
   --foreground: #171717;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+/* ---- Brand colour tokens (--brand-* overridden at build time) ---- */
 @theme inline {
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-secondary);
+  --color-ink: var(--brand-ink);
+  --color-ink-heading: var(--brand-ink-heading);
+  --color-ink-dark: var(--brand-ink-dark);
+  --color-accent: var(--brand-accent);
+  --color-highlight: var(--brand-highlight);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Default brand values (mirror src/config/business.js). */
+/* The layout overrides these via the html element style attribute. */
+html {
+  --brand-primary: #00B7FF;
+  --brand-secondary: #11CAB7;
+  --brand-ink: #08303E;
+  --brand-ink-heading: #082F3E;
+  --brand-ink-dark: #02161e;
+  --brand-accent: #1D7A8C;
+  --brand-highlight: #ffd166;
 }
 
 body {

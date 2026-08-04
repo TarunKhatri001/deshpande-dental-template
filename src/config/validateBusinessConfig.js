@@ -252,6 +252,18 @@ export function validateBusinessConfig(config) {
     });
   });
 
+  // theme (optional)
+  optionalObject("theme", () => {
+    if (requireObject("theme.colors")) {
+      for (const key of ["primary", "secondary", "ink", "inkHeading", "inkDark", "accent", "highlight"]) {
+        const value = at("theme.colors." + key);
+        if (typeof value !== "string" || !/^#[0-9a-fA-F]{3,8}$/.test(value)) {
+          errors.push(`"theme.colors.${key}" must be a hex colour such as "#00B7FF" (got ${describe(value)}).`);
+        }
+      }
+    }
+  });
+
   // credits (optional)
   optionalObject("credits", () => {
     requireString("credits.label");

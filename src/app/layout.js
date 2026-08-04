@@ -71,8 +71,20 @@ export default function RootLayout({ children }) {
     ? telUrl(business.contact.phone.tel)
     : undefined;
 
+  const brandVars = business.theme
+    ? {
+        "--brand-primary": business.theme.colors.primary,
+        "--brand-secondary": business.theme.colors.secondary,
+        "--brand-ink": business.theme.colors.ink,
+        "--brand-ink-heading": business.theme.colors.inkHeading,
+        "--brand-ink-dark": business.theme.colors.inkDark,
+        "--brand-accent": business.theme.colors.accent,
+        "--brand-highlight": business.theme.colors.highlight,
+      }
+    : undefined;
+
   return (
-    <html lang="en">
+    <html lang="en" style={brandVars}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
       >

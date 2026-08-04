@@ -121,6 +121,21 @@
  */
 
 /**
+ * Per-business brand colour configuration.  Seven colours control the
+ * primary visual identity; all other brand-palette colours remain
+ * template-level constants.
+ * @typedef {Object} ThemeColors
+ * @property {string} primary e.g. "#00B7FF"
+ * @property {string} secondary e.g. "#11CAB7"
+ * @property {string} ink e.g. "#08303E"
+ * @property {string} inkHeading e.g. "#082F3E"
+ * @property {string} inkDark e.g. "#02161e"
+ * @property {string} accent e.g. "#1D7A8C"
+ * @property {string} highlight e.g. "#ffd166"
+ *
+ * @typedef {Object} Theme
+ * @property {ThemeColors} colors
+ *
  * The full business configuration. One instance per cloned business project.
  * @typedef {Object} BusinessConfig
  * @property {string} id Stable identifier for the business, e.g. "deshpande-dental".
@@ -129,6 +144,7 @@
  * @property {Contact} contact
  * @property {Hours} [hours]
  * @property {LocalSeo} [localSeo]
+ * @property {Theme} [theme]
  * @property {SocialLink[]} [social]
  * @property {Navigation} navigation
  * @property {Seo} seo
