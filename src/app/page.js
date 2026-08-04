@@ -105,7 +105,7 @@ export default function HomePage() {
         <ServicesSlider services={websiteData.services} />
         <DoctorsSection doctors={websiteData.doctors} />
         <AdvancedMachinesSlider machines={websiteData.machines} />
-        <Branches branches={websiteData.branches} />
+        <Branches branches={websiteData.branches} city={business.identity.city} />
         <Cases cases={websiteData.cases} />
         <BlogSection blogs={websiteData.blogs} />
         <TestimonialSlider testimonials={websiteData.testimonials} />

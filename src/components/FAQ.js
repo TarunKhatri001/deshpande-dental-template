@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { ChevronDown, MailOpen } from "lucide-react";
 
-const FAQ = ({ items = [] }) => {
+const FAQ = ({ items = [], whatsappHref = "#" }) => {
   const [openIndex, setOpenIndex] = useState(null);
 
   // Toggle Logic
@@ -111,7 +111,7 @@ const FAQ = ({ items = [] }) => {
             friendly team.
           </p>
           <a
-            href="https://wa.me/918999730030"
+            href={whatsappHref}
             className="
               inline-flex items-center gap-2 px-8 py-3 rounded-full 
               bg-white border border-[#00B7FF] text-[#00B7FF] font-semibold

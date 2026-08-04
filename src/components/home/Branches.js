@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-export default function Branches({ branches = [] }) {
+export default function Branches({ branches = [], city = "" }) {
   return (
     <section className="w-full pb-12 pt-16 px-6 bg-white font-sans">
       <div className="max-w-7xl mx-auto">
@@ -12,9 +12,9 @@ export default function Branches({ branches = [] }) {
             <div className="absolute -inset-6 bg-gradient-to-r from-cyan-400/30 via-white/10 to-yellow-400/30 rounded-full blur-2xl opacity-100"></div>
             <div className="relative bg-white rounded-full px-12 py-4 shadow-sm text-center">
               <h2 className="text-2xl md:text-4xl font-extrabold text-[#082F3E] tracking-tight">
-                3 Branches{" "}
+                {branches.length} Branches{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B7FF] to-[#11CAB7]">
-                  in Solapur
+                  in {city}
                 </span>
               </h2>
             </div>

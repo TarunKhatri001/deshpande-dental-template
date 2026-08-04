@@ -304,6 +304,7 @@ collections:
                     }
 
               - { label: "Page Content", name: "content", widget: "markdown" }
+              - { label: "Google Maps URL", name: "mapsUrl", widget: "string" }
 
           # 9. CASE STUDIES
           - label: "Case Studies"
@@ -373,6 +374,19 @@ collections:
             fields:
               - { label: "Title", name: "title", widget: "string" }
               - { label: "Image", name: "image", widget: "image" }
+
+          # 12A. ABOUT HERO SLIDER (additive — Phase 3)
+          - label: "About Page Hero Slider"
+            name: "aboutHeroSlider"
+            widget: "object"
+            required: false
+            fields:
+              - { label: "Badge Text", name: "badge", widget: "string" }
+              - label: "Slides"
+                name: "slides"
+                widget: "list"
+                fields:
+                  - { label: "Image", name: "url", widget: "image" }
 
           # 13. MAIN GALLERY
           - label: "Main Gallery"

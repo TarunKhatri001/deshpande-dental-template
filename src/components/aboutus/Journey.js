@@ -92,7 +92,7 @@ export default function JourneySection({ milestones = [] }) {
       <div className="relative z-10 container mx-auto px-6 pt-12 pb-24 md:py-24">
         <div className="text-center mb-16 md:mb-32 relative animate-fade-in-up">
           <span className="inline-flex items-center text-xs font-bold uppercase tracking-wide text-[#0EA5E9] bg-[#E6F8FF] px-4 py-2 rounded-full mb-6 border border-[#BAE6FD]">
-            Since 2014
+              {milestones && milestones.length > 0 ? `Since ${milestones[0].year}` : ""}
           </span>
 
           <h2 className="text-4xl md:text-5xl lg:text-7xl font-extrabold leading-tight mb-6">

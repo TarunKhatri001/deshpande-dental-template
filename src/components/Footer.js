@@ -18,7 +18,7 @@ const SOCIAL_ICONS = {
   whatsapp: Chat,
 };
 
-const Footer = ({ business, whatsappHref, telHref }) => {
+const Footer = ({ business, whatsappHref, telHref, branches = [] }) => {
   const links = business.navigation.footer;
 
   const services = [
@@ -210,26 +210,14 @@ const Footer = ({ business, whatsappHref, telHref }) => {
                 </h3>
 
                 <div className="space-y-4">
-                  <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
-                    <a href="https://www.google.com/maps/dir//Besides+District+Court,+131,+Civil+Chowk,+opp.+New+Building+of+Civil+Hospital,+Sidheshwar+Peth,+Solapur,+Maharashtra+413003/@26.8173623,75.8185309,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc5da6dbe3f469d:0x8b865f296b26a113!2m2!1d75.9107993!2d17.6661852?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D">
-                      131, Siddheshwar Peth, Civil Chowk, Opposite Civil
-                      Hospital, Besides District Court, Solapur 413003
-                    </a>
-                  </p>
-                  <br />
-                  <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
-                    <a href="https://www.google.com/maps/dir//Shop+No.+4,+Kalyani+Majestic,+Plot+No.+18,+2,+Hotgi+Rd,+near+H.P.+Gas+Godown,+Antrolikar+Nagar,+Solapur,+Maharashtra+413003/@26.8173623,75.8185309,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc5db7391905e4b:0x43e61c3f051e3c92!2m2!1d75.9195395!2d17.6477744?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D">
-                      Plot No. 18, Shop No. 4, Kalyani Majestic, Near H.P, Gas
-                      Godown, Antrolikar Nagar -2, Hotgi Road, Solapur 413003
-                    </a>
-                  </p>
-                  <br />
-                  <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
-                    <a href="https://www.google.com/maps/dir//Plot+No.34,+Block+No.+13+%26+14,+Besides+Mehta+School,+Vishal+Nagar,+Jule,+Solapur,+Maharashtra+413004/@26.8173623,75.8185309,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc5db71c582d439:0x28a822309b6f62a6!2m2!1d75.9032454!2d17.6355457?entry=ttu&g_ep=EgoyMDI1MTIwMS4wIKXMDSoASAFQAw%3D%3D">
-                      Plot No. 34, Block No. 13 & 14, Besides Mehta School,
-                      Vishal Nagar, Jule Solapur, Solapur 403004
-                    </a>
-                  </p>
+                  {branches.map((branch, index) => (
+                    <React.Fragment key={branch.slug}>
+                      <p className="text-slate-300 text-sm leading-relaxed pl-3 border-l-2 border-[#11CAB7]/30 hover:underline">
+                        <a href={branch.mapsUrl}>{branch.address}</a>
+                      </p>
+                      {index < branches.length - 1 && <br />}
+                    </React.Fragment>
+                  ))}
 
                   <div className="flex items-center gap-3 pt-2">
                     <div className="w-9 h-9 rounded-full bg-[#00B7FF]/10 flex items-center justify-center text-[#00B7FF] shrink-0">

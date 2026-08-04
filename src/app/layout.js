@@ -82,6 +82,7 @@ export default function RootLayout({ children }) {
           business={business}
           whatsappHref={whatsappHref}
           telHref={telHref}
+          branches={websiteData.branches}
         />
       </body>
     </html>

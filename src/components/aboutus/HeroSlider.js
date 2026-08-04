@@ -2,28 +2,14 @@
 import React, { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const HeroSlider = () => {
+const HeroSlider = ({ data }) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Dental Clinic Themed Images
-  const images = [
-    {
-      id: 1,
-      url: "/assets/uploads/jule-solapur-21.webp",
-    },
-    {
-      id: 2,
-      url: "/assets/uploads/jule-solapur-57.webp",
-    },
-    {
-      id: 3,
-      url: "/assets/uploads/jule-solapur-53.webp",
-    },
-    {
-      id: 4,
-      url: "/assets/uploads/jule-solapur-16.webp",
-    },
-  ];
+  const badge = data?.badge ?? "Trusted in Solapur";
+  const images = (data?.slides ?? []).map((slide, i) => ({
+    id: i + 1,
+    url: slide.url,
+  }));
 
   const nextSlide = () => {
     setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
@@ -108,7 +94,7 @@ const HeroSlider = () => {
 
             <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-10">
               <span className="bg-white/90 backdrop-blur-sm text-[#00B7FF] px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs uppercase tracking-widest font-bold shadow-sm">
-                Trusted in Solapur
+                {badge}
               </span>
             </div>
           </div>

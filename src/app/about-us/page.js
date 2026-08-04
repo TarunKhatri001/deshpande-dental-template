@@ -40,7 +40,7 @@ export default function AboutUsPage() {
         />
       </Head>
 
-      <HeroSlider slides={websiteData.heroSlider} />
+      <HeroSlider data={websiteData.aboutHeroSlider} />
       <AboutClinic data={websiteData.clinicInfo} />
       <AboutDoctors doctors={websiteData.doctors} />
       <JourneySection milestones={websiteData.journey} />
