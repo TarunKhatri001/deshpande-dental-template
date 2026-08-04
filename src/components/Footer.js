@@ -31,7 +31,7 @@ const Footer = ({ business, whatsappHref, telHref, branches = [], features = {} 
       name: "Complete and Partial Dentures",
       href: "/services/dentures-solapur",
     },
-    { name: "Veneers", href: "/serices/dental-veneers-solapur" },
+    { name: "Veneers", href: "/services/dental-veneers-solapur" },
     {
       name: "Smile Designing",
       href: "/services/smile-design-aesthetic-restoration-solapur",
