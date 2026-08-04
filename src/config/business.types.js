@@ -94,6 +94,26 @@
  */
 
 /**
+ * Local-business structured-data values used to generate the home-page
+ * JSON-LD block.
+ * @typedef {Object} LocalSeoAddress
+ * @property {string} streetAddress e.g. "131, Siddheshwar Peth, Civil Chowk"
+ * @property {string} addressLocality e.g. "Solapur"
+ * @property {string} postalCode e.g. "413003"
+ * @property {string} addressCountry ISO 3166-1 alpha-2, e.g. "IN"
+ *
+ * @typedef {Object} LocalSeoGeo
+ * @property {string} latitude e.g. "17.6599"
+ * @property {string} longitude e.g. "75.9064"
+ *
+ * @typedef {Object} LocalSeo
+ * @property {string} schemaType The @type value, e.g. "Dentist".
+ * @property {string} [priceRange] e.g. "₹₹"
+ * @property {LocalSeoAddress} address
+ * @property {LocalSeoGeo} [geo]
+ */
+
+/**
  * Attribution line rendered in the footer bottom bar.
  * @typedef {Object} Credits
  * @property {string} label Visible credit text.
@@ -108,6 +128,7 @@
  * @property {Branding} branding
  * @property {Contact} contact
  * @property {Hours} [hours]
+ * @property {LocalSeo} [localSeo]
  * @property {SocialLink[]} [social]
  * @property {Navigation} navigation
  * @property {Seo} seo

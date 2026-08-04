@@ -1,10 +1,11 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import websiteData from "@/data/websiteData.json";
+import { business } from "@/config";
 
 export const metadata = {
-  title: "Privacy Policy | Deshpande Dental Care",
-  description: "Privacy Policy for Deshpande Dental Care & Implant Centre.",
+  title: `Privacy Policy | ${business.identity.name}`,
+  description: `Privacy Policy for ${business.identity.name}${business.identity.nameSuffix ? " " + business.identity.nameSuffix : ""}.`,
 };
 
 export default function PrivacyPolicy() {

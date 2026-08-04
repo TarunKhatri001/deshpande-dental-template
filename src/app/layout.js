@@ -17,10 +17,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = websiteData.siteMetadata.siteUrl || "http://localhost:3000";
-
 export const metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(business.seo.siteUrl),
   title: {
     default: websiteData.siteMetadata.title,
     template: `%s | ${websiteData.siteMetadata.title.split("|")[0].trim()}`,
@@ -33,24 +31,24 @@ export const metadata = {
   openGraph: {
     title: websiteData.siteMetadata.title,
     description: websiteData.siteMetadata.description,
-    url: siteUrl,
-    siteName: websiteData.siteMetadata.title,
+    url: business.seo.siteUrl,
+    siteName: business.seo.siteName,
     images: [
       {
-        url: websiteData.siteMetadata.ogImage,
+        url: business.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: websiteData.siteMetadata.title,
+        alt: business.seo.ogImageAlt,
       },
     ],
-    locale: "en_IN",
+    locale: business.identity.locale,
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: websiteData.siteMetadata.title,
     description: websiteData.siteMetadata.description,
-    images: [websiteData.siteMetadata.ogImage],
+    images: [business.seo.ogImage],
   },
   robots: {
     index: true,

@@ -1,5 +1,6 @@
 import React from "react";
 import websiteData from "@/data/websiteData.json";
+import { business } from "@/config";
 
 // Components
 import Hero from "../components/home/Hero";
@@ -20,23 +21,23 @@ export const metadata = {
   description: websiteData.siteMetadata.description,
   keywords: websiteData.siteMetadata.keywords,
   // IMPORTANT for SSG: Defines the base URL for social images
-  metadataBase: new URL(websiteData.siteMetadata.siteUrl),
+  metadataBase: new URL(business.seo.siteUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: websiteData.siteMetadata.title,
     description: websiteData.siteMetadata.description,
-    url: websiteData.siteMetadata.siteUrl,
-    siteName: "Deshpande Dental Care",
-    locale: "en_IN",
+    url: business.seo.siteUrl,
+    siteName: business.seo.siteName,
+    locale: business.identity.locale,
     type: "website",
     images: [
       {
-        url: websiteData.siteMetadata.ogImage, // e.g., "/assets/og-image.jpg"
+        url: business.seo.ogImage,
         width: 1200,
         height: 630,
-        alt: "Deshpande Dental Care Clinic Solapur",
+        alt: business.seo.ogImageAlt,
       },
     ],
   },
@@ -44,7 +45,7 @@ export const metadata = {
     card: "summary_large_image",
     title: websiteData.siteMetadata.title,
     description: websiteData.siteMetadata.description,
-    images: [websiteData.siteMetadata.ogImage],
+    images: [business.seo.ogImage],
   },
   robots: {
     index: true,
@@ -58,39 +59,34 @@ export default function HomePage() {
   // ---------------------------------------------------------
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Dentist",
-    name: websiteData.siteMetadata.title,
-    image: `${websiteData.siteMetadata.siteUrl}${websiteData.siteMetadata.ogImage}`,
-    url: websiteData.siteMetadata.siteUrl,
-    telephone: "+918999730030",
-    priceRange: "₹₹",
+    "@type": business.localSeo.schemaType,
+    name: business.seo.siteName,
+    image: business.seo.siteUrl + business.seo.ogImage,
+    url: business.seo.siteUrl,
+    telephone: business.contact.phone?.tel,
+    priceRange: business.localSeo.priceRange,
     address: {
       "@type": "PostalAddress",
-      streetAddress: "131, Siddheshwar Peth, Civil Chowk",
-      addressLocality: "Solapur",
-      postalCode: "413003",
-      addressCountry: "IN",
+      streetAddress: business.localSeo.address.streetAddress,
+      addressLocality: business.localSeo.address.addressLocality,
+      postalCode: business.localSeo.address.postalCode,
+      addressCountry: business.localSeo.address.addressCountry,
     },
     geo: {
       "@type": "GeoCoordinates",
-      latitude: "17.6599",
-      longitude: "75.9064",
+      latitude: business.localSeo.geo.latitude,
+      longitude: business.localSeo.geo.longitude,
     },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-        ],
-        opens: "10:00",
-        closes: "20:00",
-      },
-    ],
+    openingHoursSpecification: business.hours
+      ? [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: business.hours.dayOfWeek,
+            opens: business.hours.opens,
+            closes: business.hours.closes,
+          },
+        ]
+      : undefined,
   };
 
   return (

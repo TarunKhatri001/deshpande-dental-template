@@ -233,6 +233,25 @@ export function validateBusinessConfig(config) {
     optionalString("seo.ogImageAlt");
   }
 
+  // localSeo (optional)
+  optionalObject("localSeo", () => {
+    requireString("localSeo.schemaType");
+    const priceRange = at("localSeo.priceRange");
+    if (priceRange !== undefined && typeof priceRange !== "string") {
+      errors.push(`"localSeo.priceRange" must be a string when provided (got ${describe(priceRange)}).`);
+    }
+    if (requireObject("localSeo.address")) {
+      requireString("localSeo.address.streetAddress");
+      requireString("localSeo.address.addressLocality");
+      requireString("localSeo.address.postalCode");
+      requireString("localSeo.address.addressCountry");
+    }
+    optionalObject("localSeo.geo", () => {
+      requireString("localSeo.geo.latitude");
+      requireString("localSeo.geo.longitude");
+    });
+  });
+
   // credits (optional)
   optionalObject("credits", () => {
     requireString("credits.label");

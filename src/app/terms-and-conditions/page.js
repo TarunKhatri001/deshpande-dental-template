@@ -1,11 +1,11 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
 import websiteData from "@/data/websiteData.json";
+import { business } from "@/config";
 
 export const metadata = {
-  title: "Terms and Conditions | Deshpande Dental Care",
-  description:
-    "Terms and Conditions for Deshpande Dental Care & Implant Centre.",
+  title: `Terms and Conditions | ${business.identity.name}`,
+  description: `Terms and Conditions for ${business.identity.name}${business.identity.nameSuffix ? " " + business.identity.nameSuffix : ""}.`,
 };
 
 export default function TermsAndConditions() {

@@ -6,7 +6,8 @@
  *
  * Editable SEO copy (default title/description/keywords and per-page SEO)
  * stays in src/data/websiteData.json. Infrastructure-level SEO values
- * (siteUrl, siteName, ogImage, ogImageAlt) live here.
+ * (siteUrl, siteName, ogImage, ogImageAlt) and local-business structured
+ * data live here.
  *
  * @type {import('./business.types').BusinessConfig}
  */
@@ -59,6 +60,21 @@ const businessConfig = {
       "Friday",
       "Saturday",
     ],
+  },
+
+  localSeo: {
+    schemaType: "Dentist",
+    priceRange: "₹₹",
+    address: {
+      streetAddress: "131, Siddheshwar Peth, Civil Chowk",
+      addressLocality: "Solapur",
+      postalCode: "413003",
+      addressCountry: "IN",
+    },
+    geo: {
+      latitude: "17.6599",
+      longitude: "75.9064",
+    },
   },
 
   social: [
