@@ -252,6 +252,20 @@ export function validateBusinessConfig(config) {
     });
   });
 
+  // features (optional)
+  optionalObject("features", () => {
+    for (const key of [
+      "services", "doctors", "machines", "branches", "cases", "testimonials",
+      "blog", "gallery", "journals", "journey", "whatsappButton", "footerCta",
+      "credits", "privacyPage", "termsPage",
+    ]) {
+      const flag = at("features." + key);
+      if (flag !== undefined && typeof flag !== "boolean") {
+        errors.push(`"features.${key}" must be a boolean when provided (got ${describe(flag)}).`);
+      }
+    }
+  });
+
   // theme (optional)
   optionalObject("theme", () => {
     if (requireObject("theme.colors")) {

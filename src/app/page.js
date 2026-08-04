@@ -13,6 +13,8 @@ import BlogSection from "../components/home/BlogSection";
 import Branches from "../components/home/Branches";
 import Cases from "@/components/home/Cases";
 
+const f = business.features ?? {};
+
 // ---------------------------------------------------------
 // 1. STATIC METADATA (Generated at Build Time)
 // ---------------------------------------------------------
@@ -91,9 +93,6 @@ export default function HomePage() {
 
   return (
     <>
-      {/* For SSG, this script is injected into the static HTML 
-        during the build process. It creates no client-side overhead. 
-      */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -102,13 +101,13 @@ export default function HomePage() {
       <main>
         <HeroSlider slides={websiteData.heroSlider} />
         <Hero data={websiteData.hero} />
-        <ServicesSlider services={websiteData.services} />
-        <DoctorsSection doctors={websiteData.doctors} />
-        <AdvancedMachinesSlider machines={websiteData.machines} />
-        <Branches branches={websiteData.branches} city={business.identity.city} />
-        <Cases cases={websiteData.cases} />
-        <BlogSection blogs={websiteData.blogs} />
-        <TestimonialSlider testimonials={websiteData.testimonials} />
+        {f.services !== false && <ServicesSlider services={websiteData.services} />}
+        {f.doctors !== false && <DoctorsSection doctors={websiteData.doctors} />}
+        {f.machines !== false && <AdvancedMachinesSlider machines={websiteData.machines} />}
+        {f.branches !== false && <Branches branches={websiteData.branches} city={business.identity.city} />}
+        {f.cases !== false && <Cases cases={websiteData.cases} />}
+        {f.blog !== false && <BlogSection blogs={websiteData.blogs} />}
+        {f.testimonials !== false && <TestimonialSlider testimonials={websiteData.testimonials} />}
       </main>
     </>
   );

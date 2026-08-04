@@ -64,7 +64,9 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  const whatsappHref = business.contact.whatsapp
+  const f = business.features ?? {};
+
+  const whatsappHref = f.whatsappButton !== false && business.contact.whatsapp
     ? whatsappUrl(business.contact.whatsapp)
     : undefined;
   const telHref = business.contact.phone
@@ -83,18 +85,45 @@ export default function RootLayout({ children }) {
       }
     : undefined;
 
+  // Feature-flag aware navigation (header & footer remain config-driven;
+  // flags only affect visibility).
+  const businessForHeader = {
+    ...business,
+    navigation: {
+      ...business.navigation,
+      header: business.navigation.header.filter((link) => {
+        if (link.href === "/services" && f.services === false) return false;
+        if (link.href === "/cases" && f.cases === false) return false;
+        if (link.href === "/gallery" && f.gallery === false) return false;
+        if (link.href === "/journals" && f.journals === false) return false;
+        if (link.href === "/blog" && f.blog === false) return false;
+        return true;
+      }),
+      footer: business.navigation.footer.filter((link) => {
+        if (link.href === "/services" && f.services === false) return false;
+        if (link.href === "/#machines" && f.machines === false) return false;
+        if (link.href === "/cases" && f.cases === false) return false;
+        if (link.href === "/gallery" && f.gallery === false) return false;
+        if (link.href === "/journals" && f.journals === false) return false;
+        if (link.href === "/blog" && f.blog === false) return false;
+        return true;
+      }),
+    },
+  };
+
   return (
     <html lang="en" style={brandVars}>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased relative`}
       >
-        <Header business={business} whatsappHref={whatsappHref} />
+        <Header business={businessForHeader} whatsappHref={whatsappHref} />
         <main>{children}</main>
         <Footer
           business={business}
           whatsappHref={whatsappHref}
           telHref={telHref}
           branches={websiteData.branches}
+          features={f}
         />
       </body>
     </html>

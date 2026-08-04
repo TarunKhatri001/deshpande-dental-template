@@ -121,9 +121,7 @@
  */
 
 /**
- * Per-business brand colour configuration.  Seven colours control the
- * primary visual identity; all other brand-palette colours remain
- * template-level constants.
+ * Per-business brand colour configuration.
  * @typedef {Object} ThemeColors
  * @property {string} primary e.g. "#00B7FF"
  * @property {string} secondary e.g. "#11CAB7"
@@ -136,6 +134,26 @@
  * @typedef {Object} Theme
  * @property {ThemeColors} colors
  *
+ * Presentation-level feature flags.  Used to control navigation visibility,
+ * homepage section visibility, footer section visibility, and sitemap
+ * inclusion.  Flags do NOT delete route files or prevent static generation.
+ * @typedef {Object} Features
+ * @property {boolean} services
+ * @property {boolean} doctors
+ * @property {boolean} machines
+ * @property {boolean} branches
+ * @property {boolean} cases
+ * @property {boolean} testimonials
+ * @property {boolean} blog
+ * @property {boolean} gallery
+ * @property {boolean} journals
+ * @property {boolean} journey
+ * @property {boolean} whatsappButton
+ * @property {boolean} footerCta
+ * @property {boolean} credits
+ * @property {boolean} privacyPage
+ * @property {boolean} termsPage
+ *
  * The full business configuration. One instance per cloned business project.
  * @typedef {Object} BusinessConfig
  * @property {string} id Stable identifier for the business, e.g. "deshpande-dental".
@@ -145,6 +163,7 @@
  * @property {Hours} [hours]
  * @property {LocalSeo} [localSeo]
  * @property {Theme} [theme]
+ * @property {Features} [features]
  * @property {SocialLink[]} [social]
  * @property {Navigation} navigation
  * @property {Seo} seo

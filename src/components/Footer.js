@@ -18,7 +18,7 @@ const SOCIAL_ICONS = {
   whatsapp: Chat,
 };
 
-const Footer = ({ business, whatsappHref, telHref, branches = [] }) => {
+const Footer = ({ business, whatsappHref, telHref, branches = [], features = {} }) => {
   const links = business.navigation.footer;
 
   const services = [
@@ -71,6 +71,7 @@ const Footer = ({ business, whatsappHref, telHref, branches = [] }) => {
     : suffix;
 
   const showCredits = Boolean(
+    features.credits !== false &&
     business.credits && business.credits.label && business.credits.url
   );
 
@@ -84,6 +85,7 @@ const Footer = ({ business, whatsappHref, telHref, branches = [] }) => {
   return (
     <footer className="relative w-full font-sans">
       {/* Top CTA Section */}
+      {features.footerCta !== false && (
       <div className="relative z-20 w-full px-4 md:px-0 -mb-20 md:-mb-24 pointer-events-none">
         <div className="max-w-5xl mx-auto pointer-events-auto bg-gradient-to-r from-[#082F3E] to-[#02161e] rounded-[2.5rem] p-6 md:p-12 shadow-[0_20px_60px_rgba(0,183,255,0.2)] border border-white/10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#00B7FF] opacity-20 blur-[80px] rounded-full pointer-events-none"></div>
@@ -117,6 +119,7 @@ const Footer = ({ business, whatsappHref, telHref, branches = [] }) => {
           </Link>
         </div>
       </div>
+      )}
 
       {/* Main Footer Content */}
       <div className="bg-[#02161e] pt-32 md:pt-40 pb-10 rounded-t-[3rem] relative overflow-hidden mt-[-20px]">
