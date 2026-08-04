@@ -1,4 +1,5 @@
 import { getSiteUrl } from "@/config";
+import { joinUrl } from "@/lib/links";
 
 export const dynamic = "force-static";
 
@@ -11,6 +12,6 @@ export default function robots() {
       allow: "/",
       disallow: "/private/",
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: joinUrl(baseUrl, "/sitemap.xml"),
   };
 }

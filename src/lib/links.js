@@ -26,3 +26,17 @@ export function whatsappUrl(value) {
 export function telUrl(value) {
   return "tel:" + value;
 }
+
+/**
+ * Join a base URL and a path without creating double slashes.
+ * joinUrl("https://example.com/", "/page") → "https://example.com/page"
+ * joinUrl("https://example.com", "page") → "https://example.com/page"
+ * @param {string} base — base URL, may or may not have a trailing slash.
+ * @param {string} path — path, may or may not have a leading slash.
+ * @returns {string}
+ */
+export function joinUrl(base, path) {
+  const b = base.endsWith("/") ? base.slice(0, -1) : base;
+  const p = path.startsWith("/") ? path : "/" + path;
+  return b + p;
+}

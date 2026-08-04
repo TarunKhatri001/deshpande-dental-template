@@ -1,6 +1,7 @@
 import React from "react";
 import websiteData from "@/data/websiteData.json";
 import { business } from "@/config";
+import { joinUrl } from "@/lib/links";
 
 // Components
 import Hero from "../components/home/Hero";
@@ -63,7 +64,7 @@ export default function HomePage() {
     "@context": "https://schema.org",
     "@type": business.localSeo.schemaType,
     name: business.seo.siteName,
-    image: business.seo.siteUrl + business.seo.ogImage,
+    image: joinUrl(business.seo.siteUrl, business.seo.ogImage),
     url: business.seo.siteUrl,
     telephone: business.contact.phone?.tel,
     priceRange: business.localSeo.priceRange,
